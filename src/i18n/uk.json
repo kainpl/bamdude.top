@@ -87,6 +87,13 @@
         "models": "X2D",
         "note": "Dual nozzle, steel-rod gantry",
         "primary": "x2d"
+      },
+      {
+        "title": "Серії H3 / P3",
+        "models": "H3C, P3C",
+        "note": "Стійка хотендів з AMS 3H / 3P · на принтері ще не перевірено",
+        "primary": "h3c",
+        "secondary": "p3c"
       }
     ]
   },
