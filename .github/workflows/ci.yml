@@ -24,9 +24,12 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          # Astro 6 requires Node >=22.12. Pin the major so the runner picks
+          # Astro 7 requires Node >=22.23.4. Pin the major so the runner picks
           # up patch updates without surprise version bumps.
           node-version: "22"
+          # The runner image's cached Node 22 can lag behind what Astro needs (22.22.2 against
+          # >=22.23.4 broke the 2026-12-02 deploy): always take the newest 22.x.
+          check-latest: true
           cache: npm
 
       - name: Install
