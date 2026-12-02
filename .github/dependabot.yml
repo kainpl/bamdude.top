@@ -29,3 +29,14 @@ updates:
       - dependency-name: uuid
       - dependency-name: tmp
       - dependency-name: qs
+
+  # GitHub Actions: one grouped PR a month, against dev like every other change.
+  - package-ecosystem: github-actions
+    directory: "/"
+    target-branch: dev
+    schedule:
+      interval: monthly
+    groups:
+      github-actions:
+        patterns:
+          - "*"
