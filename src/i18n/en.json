@@ -87,6 +87,13 @@
         "models": "X2D",
         "note": "Dual nozzle, steel-rod gantry",
         "primary": "x2d"
+      },
+      {
+        "title": "H3 / P3 Series",
+        "models": "H3C, P3C",
+        "note": "Hotend rack and AMS 3H / 3P: slots, drying, calibration, maintenance · not yet verified on a printer",
+        "primary": "h3c",
+        "secondary": "p3c"
       }
     ]
   },

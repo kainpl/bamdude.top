@@ -68,7 +68,7 @@
         },
         {
           "title": "Camera streaming",
-          "body": "Live MJPEG and snapshots, plus optional RTSP/USB external cameras."
+          "body": "Live MJPEG and snapshots, plus optional RTSP/USB external cameras. A camera that drops or keeps repeating one frame is redialled by itself for as long as somebody watches, and snapshots, notification photos and Telegram take their frame from the live view instead of opening a second connection. The floating camera window stays open on every page of the app, and opening another camera replaces it. Checked HTTP redirects keep credentials on the original origin, and slow snapshot transfers share a budget of received image bytes. Many large snapshots can exhaust that budget."
         },
         {
           "title": "A plate-detection area that follows the bed",
@@ -76,7 +76,7 @@
         },
         {
           "title": "Camera Wall",
-          "body": "Flip the Printers page to Cam wall or open /camwall on a wall-mounted screen. Tiles start with snapshots; click one to make it the live camera, and click again to return to snapshots. Off-screen tiles pause, while visible snapshots keep their last good image and show when it arrived. Live viewing respects the browser connection limit: two streams on HTTP/1 or unknown transport, up to 16 on confirmed HTTP/2 or HTTP/3. Status overlays and HMS badges stay visible. A signed-out TV uses a Cam Wall token that reveals neither printer addresses nor print names."
+          "body": "Flip the Printers page to Cam wall or open /camwall on a wall-mounted screen. Tiles start with snapshots; click one to make it the live camera, and click again to return to snapshots. Off-screen tiles pause, while visible snapshots keep their last good image and show when it arrived. One camera is live at a time, and it shares the tab's stream budget with the floating camera: two streams on HTTP/1 or an unknown transport, more on confirmed HTTP/2 or HTTP/3. Tiles come in S, M, L and XL, and a live tile that loses its stream reconnects, then offers Retry. Status overlays and HMS badges stay visible. A signed-out TV uses a Cam Wall token: snapshots only, with neither printer addresses nor print names."
         },
         {
           "title": "In-app camera diagnostics",
@@ -84,11 +84,11 @@
         },
         {
           "title": "Long-lived camera tokens",
-          "body": "Mint multi-year tokens for Home Assistant / Frigate / kiosk dashboards instead of renewing per-session 60-min ones. Three separate scopes — camera stream, Cam Wall, streaming overlay — that never widen one another, so a token handed out for video can't enumerate your fleet or read what's on the bed."
+          "body": "Mint long-lived tokens for Home Assistant / Frigate / kiosk dashboards instead of renewing per-session 60-min ones. Three separate scopes — camera stream, Cam Wall, streaming overlay — that never widen one another, so a token handed out for video can't enumerate your fleet or read what's on the bed."
         },
         {
           "title": "OBS overlay",
-          "body": "Drop a single URL into OBS for a clean live-stream overlay with progress, ETA, and AMS. OBS has no login session, so it authenticates with a Streaming Overlay token — one printer, nothing else."
+          "body": "Drop a single URL into OBS for a live-stream overlay with the camera, progress, layers, ETA and temperatures. The builder in Settings picks the fields, your own progress colours, a second design with a see-through ground, fixed landscape or portrait outputs and your own logo, and can create the Streaming Overlay token OBS needs. A printer that goes offline shows as offline instead of frozen figures."
         },
         {
           "title": "Calibration UI",
@@ -136,7 +136,7 @@
         },
         {
           "title": "LAN firmware updates",
-          "body": "Fetch Bambu firmware from the CDN, push to the printer's SD card over LAN-mode FTP, apply from the printer screen — no cloud account. Update one printer or the whole farm at once: the Firmware page groups printers by model, downloads each firmware once, pushes in parallel, skips mid-print printers, and keeps a per-run update log. A durable local store keeps every version (so you can roll back even after Bambu pulls it). curl_cffi Chrome impersonation handles Cloudflare's JA3 gate; stale buildId self-heals."
+          "body": "Fetch Bambu firmware from the CDN, push to the printer's SD card over LAN-mode FTP, apply from the printer screen — no cloud account. Update one printer or the whole farm at once: the Firmware page groups printers by model, downloads each firmware once, pushes in parallel, skips mid-print printers, and keeps a per-run update log. See the transfer progress and result for each printer, even after reopening the page. A durable local store keeps every version (so you can roll back even after Bambu pulls it). curl_cffi Chrome impersonation handles Cloudflare's JA3 gate; stale buildId self-heals."
         },
         {
           "title": "Mobile / PWA install",
@@ -158,6 +158,10 @@
       "title": "Print farm queue",
       "description": "Per-printer queues with parallel dispatch, staggered start, and built-in SWAP-mode support.",
       "items": [
+        {
+          "title": "Auto Queue recovers a refused upload",
+          "body": "If a printer refuses an upload before the start command is sent, an unchanged Auto Queue job with portable settings can return to the pool. Its file, options and place in line are preserved. The printer’s queue stays stopped until Resume."
+        },
         {
           "title": "Drop a batch, not a file",
           "body": "As many files as you like onto a printer, its queue or the auto-queue. Anything that cannot print says why, by name. Unverified or incompatible assignments disable normal submission; queuing to wait requires explicit confirmation. A missing Auto-Queue target model has its own save-for-the-future action. Waiting work can hold up later jobs on a selected printer."
@@ -196,7 +200,7 @@
         },
         {
           "title": "Route to compatible printer models",
-          "body": "BamDude checks Bambu Studio's model compatibility data before assigning a sliced file to another printer. A manual compatible choice shows a warning; Auto-Queue can optionally use a ready compatible printer when no exact-model printer is ready. Nozzle and filament checks still apply."
+          "body": "BamDude checks Bambu Studio's model compatibility data before assigning a sliced file to another printer. A manual compatible choice shows a warning; Auto-Queue can optionally use a ready compatible printer when no exact-model printer is ready. Nozzle and filament checks still apply. When eligible printers are otherwise tied, Auto-Queue can favour the lower known filament level."
         },
         {
           "title": "Rebalancing across printer models",
@@ -211,12 +215,16 @@
           "body": "The Print dialog's number used to mean «on each printer you picked» — three printers at 4 made twelve prints while the field said four. Now a line under the field states the outcome, and a toggle offers Per printer or Total: a total is dealt round-robin across the picked printers in the order they are listed, 13 on three becoming 5 / 4 / 4, with the line naming who gets what. Your choice is remembered in the browser; the auto-queue's field was always a total."
         },
         {
+          "title": "Print-state recovery",
+          "body": "A print already paused when BamDude restarts rejoins its existing run. Info explains conflicting queue claims and offers group cancellation, with separate confirmation for a plate swap already performed by hand. Repair preserves print history, sends no printer commands and leaves the queue paused. Inspect the plate before resuming; cancelled stale claims cannot be retried, cloned or repeated from a plate-clear prompt."
+        },
+        {
           "title": "Auto-pause on failure",
           "body": "When a print fails, the queue stops on that printer so you can decide what's next."
         },
         {
           "title": "Cancel-during-dispatch pauses (not errors)",
-          "body": "Cancelling during the upload/start window moves the queue to paused (not error) and the item to cancelled (not failed) — nothing failed, you just changed your mind. A Restart button on the cancelled item puts it back at the end of the queue with one click."
+          "body": "Cancelling during the upload/start window moves the queue to paused (not error) and the item to cancelled (not failed) — nothing failed, you just changed your mind. For a normal cancelled item, Restart puts it back at the end of the queue with one click."
         },
         {
           "title": "Staggered start",
@@ -244,7 +252,7 @@
         },
         {
           "title": "Slice settings",
-          "body": "Save a slice setup once — printer + process + per-slot filament presets + bed type — then load all four back into the Slice dialog with a single pick instead of choosing them again. A preset that has since been deleted is never applied silently: the affected slot keeps its automatic pick and is named in a warning, so you never slice with something you did not choose. Printing a batch is the auto-queue's job, not the pipeline's."
+          "body": "Save a slice setup once — printer + process + per-slot filament presets + bed type — then load it back into the Slice dialog with a single pick instead of choosing them again — or into filament calibration and Assemble project, which take the fields they have. A preset that has since been deleted is never applied silently: the affected field keeps its value and is named in a warning, so you never slice with something you did not choose. Printing a batch is the auto-queue's job, not the pipeline's."
         },
         {
           "title": "Preheat & heat-soak",
@@ -339,6 +347,10 @@
           "body": "Drag-and-drop folder structure with duplicate detection on hash."
         },
         {
+          "title": "Own and shared folders",
+          "body": "A folder belongs to whoever made it and can be shared with everyone. A user limited to their own files sees only their own folders, shared ones and the way to their files, and adds only where they may; the owner renames, moves, shares and deletes their own."
+        },
+        {
           "title": "Per-plate gallery",
           "body": "Multi-plate sliced 3MFs show every plate with its own stats, filament, and object list."
         },
@@ -349,6 +361,10 @@
         {
           "title": "STEP thumbnails",
           "body": "STEP and STP models get a picture of their shape too, made in the background by the Open CASCADE kernel behind sliced files and STL previews. A model too large or only partly readable says why instead of showing half a part. The Docker image and the Windows installer carry the CAD component; on a native install it is your choice."
+        },
+        {
+          "title": "Assemble a project from models",
+          "body": "Select STL, OBJ or STEP models and BamDude lays them out densely, fitting small parts into the holes and hollows of larger ones. Set copies per part or fill a plate. Each printer row gets its own 3MF with its printer, process and filament presets and bed plate. Choose a slicer to see its cloud alongside imported and standard presets. Save or apply a row's setup from the same list as the Slice dialog. Re-layout restores the settings from the 3MF. Assembly runs without a slicer sidecar. After success or failure, Edit and try again returns to the same settings without starting another job or removing the previous result. Optional five-minute dense search keeps the best validated layout, with explicitly selected arbitrary in-plane rotations (quick assembly defaults to 90°) and an action to use the best result early. No mirroring or scaling."
         },
         {
           "title": "External folder mounting",
@@ -383,8 +399,12 @@
           "body": "Title, author, license, sliced-for printer, full compatibility list, materials, AMS requirement, and a deep-link back to the original — all written to a child meta table on import and used to drive the History grid."
         },
         {
+          "title": "Manyfold library as a model source",
+          "body": "Connect a self-hosted Manyfold library and browse it inside BamDude: search, previews, creator and licence. Import one file, a selection, a whole model or several models into the File Manager — 3MF, STL, STEP and OBJ, with files you already hold skipped. Works over plain http on your own network, object storage beside Manyfold included."
+        },
+        {
           "title": "Server-side slicing",
-          "body": "Send STL/3MF to a containerised OrcaSlicer or BambuStudio sidecar and get a printable .gcode.3mf back without leaving the app."
+          "body": "Send STL/3MF to a containerised OrcaSlicer or BambuStudio sidecar and get a printable .gcode.3mf back without leaving the app. Process parameters follow the English or Ukrainian interface language; search works with translated names and original setting keys."
         },
         {
           "title": "Re-slice for any printer",
@@ -476,7 +496,7 @@
       "id": "notifications",
       "icon": "bell",
       "title": "Notifications",
-      "description": "Eight channels, one editor, one routing config.",
+      "description": "Twelve channels, one editor, one routing config.",
       "items": [
         {
           "title": "An inbox in the app, before any channel is set up",
@@ -487,8 +507,8 @@
           "body": "Busy printers keep their waiting status without repeated alerts. Material, mapping and availability obstacles are grouped into one message of new facts; renaming printers, changing order or adding copies does not repeat it. Existing inbox, provider and Telegram-chat subscriptions still apply."
         },
         {
-          "title": "10 delivery channels",
-          "body": "Telegram, Discord, Email (SMTP), Pushover, ntfy, Bark, CallMeBot, Signal CLI API, Home Assistant, custom webhooks."
+          "title": "12 delivery channels",
+          "body": "Telegram, Discord, Email (SMTP), Pushover, ntfy, Bark, Gotify, Notify! (with iOS Live Activities and Lock Screen widgets), CallMeBot, Signal CLI API, Home Assistant, custom webhooks."
         },
         {
           "title": "Printer scope on every channel",
@@ -584,7 +604,7 @@
         },
         {
           "title": "A catalog of configurations",
-          "body": "Products have SKUs, versions, categories and variant groups. Each order line keeps its selected configuration; finished stock and dispatch notes identify that configuration too."
+          "body": "Products have SKUs, versions, categories and variant groups. Each order line keeps its parts and quantities when the catalog changes. Use Add part to line… in an active order to preview the quantity and any change to reservations. Finished stock keeps separate balances for different kits of the same variant."
         },
         {
           "title": "Five order views, one workflow",
@@ -712,7 +732,7 @@
         },
         {
           "title": "Sliced against your own presets",
-          "body": "Not a canned, pre-sliced 3MF. For every mode the wizard slices the calibration scaffold against your active printer / process / filament presets through a connected OrcaSlicer or Bambu Studio sidecar — exactly as the BS desktop wizard does — applying per-mode preset overrides (wall loops, line width, spiral mode, initial-layer speed) first. The sliced 3MF is FTP'd to the printer and run as a real print through the normal dispatch pipeline, so plate-change macros and chamber-light MQTT actions fire for calibration prints too."
+          "body": "Not a canned, pre-sliced 3MF. For every mode the wizard slices the calibration scaffold against your active printer / process / filament presets through a connected OrcaSlicer or Bambu Studio sidecar — exactly as the BS desktop wizard does — applying per-mode preset overrides (wall loops, line width, spiral mode, initial-layer speed) first. The printer profile has to be proven for this printer and nozzle, and the filament profile is picked by the filament family loaded in the slot. The sliced 3MF is FTP'd to the printer and run as a real print through the normal dispatch pipeline, so plate-change macros and chamber-light MQTT actions fire for calibration prints too."
         },
         {
           "title": "Pressure Advance, end to end",
@@ -819,8 +839,8 @@
           "body": "Choose whether VP-routed archives take their print_name from 3MF metadata or the upload filename — per-install setting."
         },
         {
-          "title": "Obico AI failure detection",
-          "body": "Optional ML-based failure detection with notify / pause / pause-and-power-off responses. Every printer card carries an AI badge — grey while nothing is watched, then green, amber or red as a monitored print is classified — so you can follow it without leaving the Printers page."
+          "title": "AI failure detection: Obico or OctoEverywhere",
+          "body": "Optional failure detection with notify / pause / pause-and-power-off responses, from one detector the farm chooses: Obico on your own server, or OctoEverywhere's cloud AI when there is no hardware for it. A pause or a power cut happens once per print. Every printer card carries an AI badge — grey while nothing is watched, then green, amber or red as a monitored print is classified, its tooltip carrying OctoEverywhere's print quality — so you can follow it without leaving the Printers page."
         },
         {
           "title": "Home Assistant and shared sensor bindings",
@@ -835,8 +855,20 @@
       "description": "Always-on auth with MFA, OIDC, LDAP, plus REST/MQTT/Prometheus for everything else.",
       "items": [
         {
+          "title": "Access and diagnostic safeguards",
+          "body": "Sensitive authentication and backup controls require an administrator, temporary authentication outages preserve browser and kiosk sign-ins, and shared log views and exports redact credential fields before searching or truncating. Saved integration credentials and camera source URLs remain private even to administrators. Keeping a credential requires the same destination; explicit connection saves and draft tests avoid accidental changes."
+        },
+        {
+          "title": "Credential upgrade",
+          "body": "Upgrading requires signing in again and replacing every legacy API key and camera/monitor token, including ownerless keys. Settings shows affected counts. Update integrations and saved camera-wall, overlay and TV links using the authentication upgrade checklist in the documentation. Newly issued credentials survive ordinary restarts."
+        },
+        {
           "title": "Granular permissions",
           "body": "80+ resource:action permissions, three default groups (Admin / Operator / Viewer)."
+        },
+        {
+          "title": "Groups limited to printers and locations",
+          "body": "Limit a team to its printers — picked one by one or by whole locations, nested ones included. Its members see and control only those printers: queues, history, statistics, cameras and notifications follow, and so do their API keys, Telegram chats, kiosk links and Auto Queue jobs."
         },
         {
           "title": "TOTP + Email OTP + Backup codes",
@@ -848,7 +880,7 @@
         },
         {
           "title": "OIDC SSO incl. Azure Entra ID",
-          "body": "PKCE + state + nonce + JWKS, SSRF guards on issuer URL, configurable email_claim (preferred_username / upn) for Microsoft 365 / Entra ID."
+          "body": "PKCE + state + nonce + JWKS, SSRF guards on issuer URL, configurable email_claim (preferred_username / upn) for Microsoft 365 / Entra ID. Remember Me works with SSO-only login and optional 2FA, within the administrator's session ceiling; unattended autologin stays unchecked. Group mapping keeps BamDude groups in step with the IdP at every completed sign-in — Administrators included, never taken from the last active admin."
         },
         {
           "title": "SSO declared in environment variables",
@@ -856,7 +888,7 @@
         },
         {
           "title": "LDAP / Active Directory",
-          "body": "Group-mapped LDAP login for shops with existing identity."
+          "body": "Group-mapped LDAP login for shops with existing identity. Schema-aware group lookup, safe connection-test errors and no plaintext fallback after TLS failure. Incomplete group lookup blocks sign-in; manual groups outside LDAP management stay intact."
         },
         {
           "title": "Sliding-session refresh",
@@ -868,15 +900,19 @@
         },
         {
           "title": "REST + WebSocket API",
-          "body": "Full REST API with API keys, plus WebSocket for live status integrations."
+          "body": "Full REST API with API keys, plus WebSocket for live status integrations. Open views recheck current access; revocation stops the affected session or credential's live delivery within five seconds while other viewers keep running. Explicit API keys cannot fall back to a browser session or URL token."
+        },
+        {
+          "title": "OrcaBamDude server API — in development",
+          "body": "Upload sliced files and submit to a printer queue or Auto-Queue with API keys; named operations prevent duplicate queue entries after a lost response. Printer camera access respects the key's scope and stops within five seconds after revocation. Client packaging and platform support are separate."
         },
         {
           "title": "BamDude AI — development preview",
-          "body": "Connect your own assistant through opt-in, read-only MCP. Inspect printer and queue state, retained print and energy evidence, and recovery explanations; actions stay in the normal UI. Client packages and a shared skill simplify setup. In development after v0.7.2, not included in the published v0.7.2; see AI assistants in the documentation for client support and data-sharing limits."
+          "body": "Connect your own assistant through opt-in, read-only MCP. Inspect printer and queue state, retained print and energy evidence, and recovery explanations; actions stay in the normal UI. Client packages and a shared skill simplify setup. See AI assistants in the documentation for client support and data-sharing limits. Find orders by name or code, inspect their linked work, and distinguish checked output, unchecked output, recounts and stock receipts without changing production."
         },
         {
           "title": "Prometheus metrics",
-          "body": "Dedicated /metrics endpoint with farm-level and per-printer counters."
+          "body": "Authenticated native metrics for telemetry, active order and QC progress, stock estimates, booked filament windows and both queue tiers. Existing Workshop and spool accounting remain the source."
         },
         {
           "title": "Per-request trace IDs",
@@ -891,8 +927,12 @@
           "body": "Forward printer state to your home MQTT broker for Home Assistant / Node-RED."
         },
         {
+          "title": "WLED status lights",
+          "body": "A WLED controller beside each printer shows its state — printing, paused, finished, failed, waiting for its plate, short of filament, an HMS fault, offline — by switching the presets you saved in WLED. No Home Assistant needed."
+        },
+        {
           "title": "Git backup",
-          "body": "Schedule automatic config backups to GitHub, GitLab, Gitea, or Forgejo — restore from any commit. Per-backend `git_providers/` package handles the API shape divergences (Forgejo plays Gitea-shape; GitHub uses Issues vs GitLab Issues, etc.)."
+          "body": "Schedule config backups to GitHub, GitLab, Gitea or Forgejo and restore selected categories from a commit. Exports require current administrator approval and a private repository. Paused schedules show the reason and last successful copy, with one in-app administrator notice per blocked period."
         },
         {
           "title": "OrcaSlicer preset import",

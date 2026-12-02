@@ -10,7 +10,7 @@
         "Multi-printer queue with parallel dispatch",
         "Auto-queue routing by model + filament + color",
         "Full Telegram bot with multi-chat auth",
-        "9 notification channels in one editor",
+        "12 notification channels in one editor",
         "Proxy mode for remote prints (no VPN)"
       ]
     },
@@ -68,6 +68,7 @@
         "title": "Monitoring & Control",
         "rows": [
           { "label": "Real-time print status", "values": ["yes:WebSocket", "yes", "yes"] },
+          { "label": "AI failure detection", "values": ["yes:Obico (self-hosted) or OctoEverywhere (cloud)", "partial:The printer's own AI on supported models", "yes:Via Obico or OctoEverywhere plugins"] },
           { "label": "HMS error decoding", "values": ["yes", "partial:Basic codes", "no"] },
           { "label": "Camera streaming + OBS overlay", "values": ["yes", "no", "partial:Via plugins"] },
           { "label": "External camera (RTSP/USB)", "values": ["yes", "no", "yes"] },
@@ -112,10 +113,10 @@
       {
         "title": "Notifications & Bot",
         "rows": [
-          { "label": "Push notifications", "values": ["yes:9 channels", "yes:Mobile push", "partial:Via plugins"] },
+          { "label": "Push notifications", "values": ["yes:12 channels", "yes:Mobile push", "partial:Via plugins"] },
           { "label": "Full Telegram bot", "values": ["yes:Control + queue + maintenance", "no", "partial:Via plugins"] },
           { "label": "Multi-chat with roles", "values": ["yes", "no", "no"] },
-          { "label": "Discord / Pushover / ntfy / Bark", "values": ["yes:Per-event priority; Bark Critical bypasses Silent + Focus", "no", "partial:Via plugins"] },
+          { "label": "Discord / Pushover / ntfy / Bark / Gotify", "values": ["yes:Per-event priority; Bark Critical bypasses Silent + Focus", "no", "partial:Via plugins"] },
           { "label": "Email (SMTP) + webhooks", "values": ["yes", "no", "partial:Via plugins"] },
           { "label": "MarkdownV2 editor with templates", "values": ["yes", "no", "no"] }
         ]
@@ -140,7 +141,7 @@
           { "label": "Always-on authentication", "values": ["yes", "yes", "partial:Optional"] },
           { "label": "MFA (TOTP + Email + Backup)", "values": ["yes", "no", "partial:Via plugins"] },
           { "label": "MFA + OIDC secrets encrypted at rest", "values": ["yes:Default-on, auto-bootstrapped Fernet key", "no", "no"] },
-          { "label": "OIDC SSO incl. Azure Entra ID", "values": ["yes:PKCE + JWKS, custom email_claim, declarable in env vars", "no", "no"] },
+          { "label": "OIDC SSO incl. Azure Entra ID", "values": ["yes:PKCE + JWKS, custom email_claim, group sync from the IdP, declarable in env vars", "no", "no"] },
           { "label": "LDAP / Active Directory", "values": ["yes", "no", "partial:Via plugins"] },
           { "label": "Granular permissions (80+)", "values": ["yes", "no", "no"] },
           { "label": "API keys + webhooks", "values": ["yes", "no", "yes"] },

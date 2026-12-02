@@ -10,7 +10,7 @@
         "Черга на ферму з паралельним диспатчем",
         "Авто-черга за моделлю + філаментом + кольором",
         "Повноцінний Telegram-бот з мультичат-авторизацією",
-        "9 каналів нотифікацій у одному редакторі",
+        "12 каналів нотифікацій у одному редакторі",
         "Proxy-режим для віддаленого друку (без VPN)"
       ]
     },
@@ -68,6 +68,7 @@
         "title": "Моніторинг і керування",
         "rows": [
           { "label": "Live-статус друку", "values": ["yes:WebSocket", "yes", "yes"] },
+          { "label": "AI-виявлення збоїв", "values": ["yes:Obico (власний сервер) або OctoEverywhere (хмара)", "partial:Власний ШІ принтера на моделях, що його мають", "yes:Через плагіни Obico чи OctoEverywhere"] },
           { "label": "Розшифровка HMS-помилок", "values": ["yes", "partial:Базові коди", "no"] },
           { "label": "Стрімінг камери + OBS-оверлей", "values": ["yes", "no", "partial:Через плагіни"] },
           { "label": "Зовнішня камера (RTSP/USB)", "values": ["yes", "no", "yes"] },
@@ -112,10 +113,10 @@
       {
         "title": "Нотифікації і бот",
         "rows": [
-          { "label": "Push-нотифікації", "values": ["yes:9 каналів", "yes:Push", "partial:Через плагіни"] },
+          { "label": "Push-нотифікації", "values": ["yes:12 каналів", "yes:Push", "partial:Через плагіни"] },
           { "label": "Повний Telegram-бот", "values": ["yes:Контроль + черга + обслуговування", "no", "partial:Через плагіни"] },
           { "label": "Мультичат із ролями", "values": ["yes", "no", "no"] },
-          { "label": "Discord / Pushover / ntfy / Bark", "values": ["yes:пріоритет на подію; Bark Critical проходить крізь Silent + Focus", "no", "partial:Через плагіни"] },
+          { "label": "Discord / Pushover / ntfy / Bark / Gotify", "values": ["yes:пріоритет на подію; Bark Critical проходить крізь Silent + Focus", "no", "partial:Через плагіни"] },
           { "label": "Email (SMTP) + webhooks", "values": ["yes", "no", "partial:Через плагіни"] },
           { "label": "MarkdownV2-редактор з шаблонами", "values": ["yes", "no", "no"] }
         ]
@@ -140,7 +141,7 @@
           { "label": "Always-on авторизація", "values": ["yes", "yes", "partial:Опціонально"] },
           { "label": "MFA (TOTP + Email + Backup)", "values": ["yes", "no", "partial:Через плагіни"] },
           { "label": "MFA + OIDC секрети шифровані at-rest", "values": ["yes:Default-on, авто-bootstrap Fernet-ключа", "no", "no"] },
-          { "label": "OIDC SSO + Azure Entra ID", "values": ["yes:PKCE + JWKS, кастомний email_claim, оголошується у env", "no", "no"] },
+          { "label": "OIDC SSO + Azure Entra ID", "values": ["yes:PKCE + JWKS, кастомний email_claim, синхронізація груп з IdP, оголошується у env", "no", "no"] },
           { "label": "LDAP / Active Directory", "values": ["yes", "no", "partial:Через плагіни"] },
           { "label": "Гранулярні дозволи (80+)", "values": ["yes", "no", "no"] },
           { "label": "API-ключі + webhooks", "values": ["yes", "no", "yes"] },

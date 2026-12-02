@@ -6,7 +6,7 @@
     },
     {
       "q": "Which printers are supported?",
-      "a": "Bambu Lab X1 (X1, X1C, X1E), H2 (H2D, H2D Pro, H2C, H2S), P1 (P1P, P1S), P2 (P2S), A1 (A1, A1 mini), A2 (A2L) and X2 (X2D), using local MQTT and file transfer with Developer Mode enabled. AMS Lite works on both A1 and A1 mini; both also support an external spool. Individual camera, AMS, drying and calibration functions depend on the connected hardware and firmware."
+      "a": "Bambu Lab X1 (X1, X1C, X1E), H2 (H2D, H2D Pro, H2C, H2S), P1 (P1P, P1S), P2 (P2S), A1 (A1, A1 mini), A2 (A2L), X2 (X2D) and — not yet verified on a printer — H3 (H3C) and P3 (P3C), using local MQTT and file transfer with Developer Mode enabled. AMS Lite works on both A1 and A1 mini; both also support an external spool. Individual camera, AMS, drying and calibration functions depend on the connected hardware and firmware."
     },
     {
       "q": "Do I need to expose it to the internet?",
@@ -18,7 +18,7 @@
     },
     {
       "q": "Cloud or local?",
-      "a": "Strictly local. BamDude talks to your printers over your LAN using Developer Mode. No cloud calls except optional Obico AI failure detection (opt-in)."
+      "a": "Local by default. BamDude talks to your printers over your LAN in Developer Mode. Out of the box it makes three outbound calls, each with its own switch: the BamDude update check (GitHub), the printer firmware check (Bambu Lab) and anonymous telemetry. Any other cloud service is used only if you set it up: Bambu Cloud and MakerWorld, OrcaSlicer Cloud, OrcaSlicer profiles from GitHub when you import presets, OctoEverywhere AI failure detection, Git backup to GitHub or GitLab, notifications through Telegram, Discord, Pushover, ntfy.sh, Bark, Notify! or CallMeBot, a cloud identity provider for SSO, BamDude Cloud, and a bug report you send. Obico failure detection runs on your own server."
     },
     {
       "q": "Does it support PostgreSQL?",
