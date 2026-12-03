@@ -952,7 +952,7 @@
         },
         {
           "title": "In-app updater with stable + beta channels",
-          "body": "Settings → System → Install Update does the full sequence (git fetch --tags, reset --hard to the tag, pip install, npm build) without leaving the UI. Optional Include beta updates toggle surfaces `vX.Y.ZbN` releases too — beta detection is dual-signal (version-name convention OR GitHub prerelease flag). Docker installs aren't auto-applied (running git/pip/npm in a live container would corrupt the image), but the UI shows both image-pull and source-build commands with the resolved tag pre-filled — including a beta-specific hint that `:latest` doesn't track betas, so explicit `image: kainpl/bamdude:0.4.5b1` pinning is required."
+          "body": "Settings → General → Updates → Install Update does the full sequence without leaving the UI: fetch the release tag and reset to it, `pip install -r requirements.lock`, the pinned Node.js for part thumbnails, the STEP component when enabled, and the frontend build. Optional Include beta updates toggle surfaces `vX.Y.ZbN` releases too — beta detection is dual-signal (version-name convention OR GitHub prerelease flag). Docker and Windows installs aren't updated in place: Docker gets both image-pull and source-build commands with the resolved tag pre-filled — including a beta-specific hint that `:latest` doesn't track betas, so an explicit tag such as `image: kainpl/bamdude:X.Y.ZbN` is required — and Windows a link to the new installer."
         },
         {
           "title": "Printer-scoped API keys and private media",
@@ -968,11 +968,11 @@
       "items": [
         {
           "title": "One Docker container",
-          "body": "SQLite out of the box; when you outgrow it, PostgreSQL either bundled (BamDude runs it for you) or your own server. `--network host` keeps SSDP printer discovery working."
+          "body": "SQLite out of the box; when you outgrow it, PostgreSQL in its own container (`docker-compose.postgres.yml`, which `docker-install.sh` sets up) or your own server. `--network host` keeps SSDP printer discovery working."
         },
         {
           "title": "Native Windows installer",
-          "body": "A signed-in-place `.exe` for Windows 10/11 — no Docker, no WSL, no separate Python. Bundles an embedded Python and ffmpeg, registers BamDude as a Windows Service that starts on boot, and keeps your data in `C:\\ProgramData\\BamDude` across upgrades and uninstalls."
+          "body": "A self-contained `.exe` for Windows 10/11 (x64; not code-signed, so SmartScreen asks once) — no Docker, no WSL, no separate Python. Bundles an embedded Python, ffmpeg, the Node.js for part thumbnails, the STEP component and a bundled PostgreSQL, registers BamDude as a Windows Service that starts on boot, and keeps your data in `C:\\ProgramData\\BamDude` across upgrades — and on uninstall unless you choose to delete it."
         },
         {
           "title": "Linux and macOS natively",

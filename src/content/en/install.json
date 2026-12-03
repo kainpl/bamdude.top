@@ -8,7 +8,8 @@
     "items": [
       "A Bambu Lab printer with **Developer Mode** + **LAN-Only Mode** enabled (Settings → Network).",
       "The printer's **IP address** and **Access Code** (Settings → Network and Settings → Information).",
-      "A Linux box, Raspberry Pi, NAS, or any Docker-capable host on the same network as the printer.",
+      "A Linux box, Raspberry Pi, NAS, Windows 10/11 PC or Mac (macOS 12+) on the same network as the printer. The Docker image is 64-bit only (amd64 / arm64); a 32-bit Raspberry Pi OS uses the install script.",
+      "An SD card in the printer — file transfers need it.",
       "Optional: a Telegram bot token from [@BotFather](https://t.me/BotFather) if you want bot integration from day one."
     ]
   },
@@ -20,7 +21,7 @@
       "subtitle": "The fastest path. Single container, SQLite by default, persistent volumes.",
       "command": "docker run -d \\\n  --name bamdude \\\n  --network host \\\n  -e TZ=Europe/Kyiv \\\n  -v bamdude_data:/app/data \\\n  -v bamdude_logs:/app/logs \\\n  --restart unless-stopped \\\n  kainpl/bamdude:latest",
       "notes": [
-        "**`--network host`** makes printer SSDP auto-discovery work; on macOS / Windows Docker Desktop swap it for `-p 8000:8000` and add printers manually by IP.",
+        "**`--network host`** makes printer SSDP auto-discovery work; on macOS / Windows Docker Desktop swap it for `-p 8000:8000` and add printers manually by IP. For the virtual printer also publish the ports listed in `docker-compose.yml` and set `VIRTUAL_PRINTER_ADVERTISE_ADDRESS` to the host's IP.",
         "Two volumes: `bamdude_data` (SQLite + 3MFs + thumbnails) and `bamdude_logs`. Keep them - they hold every print you've ever done."
       ]
     },
@@ -32,7 +33,7 @@
       "command": "git clone https://github.com/kainpl/bamdude.git\ncd bamdude\ndocker compose up -d --build",
       "notes": [
         "Uses the `docker-compose.yml` shipped in the repo. Two overrides sit next to it: `docker-compose.postgres.yml` for PostgreSQL in its own container and `docker-compose.signal.yml` for a signal-cli-rest-api that feeds Signal notifications; MQTT or Spoolman can be added as siblings the same way.",
-        "Subsequent rebuilds: `docker compose pull && docker compose up -d --build`."
+        "To update: `git fetch origin --tags --prune --force && git checkout v<version> && docker compose build --pull && docker compose up -d` (Settings → General → Updates shows these commands with the tag filled in)."
       ]
     },
     {
@@ -40,9 +41,22 @@
       "icon": "windows",
       "title": "Windows installer (.exe)",
       "subtitle": "No Python or Node — one self-contained setup for Windows.",
-      "body": "Download **[bamdude-windows-x64-setup.exe](https://github.com/kainpl/bamdude/releases/latest/download/bamdude-windows-x64-setup.exe)** and run it. It bundles an embedded Python, the pre-built frontend and ffmpeg, installs to `C:\\Program Files\\BamDude`, keeps your data and logs in `C:\\ProgramData\\BamDude`, and registers BamDude as a Windows Service that serves http://localhost:8000 on boot. A Start Menu shortcut opens the web UI.",
+      "body": "Download **[bamdude-windows-x64-setup.exe](https://github.com/kainpl/bamdude/releases/latest/download/bamdude-windows-x64-setup.exe)** and run it. It bundles an embedded Python 3.12, the pre-built frontend, ffmpeg, the Node.js that renders part thumbnails, the STEP preview component and the bundled PostgreSQL, installs to `C:\\Program Files\\BamDude`, keeps your data and logs in `C:\\ProgramData\\BamDude`, and registers BamDude as a Windows Service that serves http://localhost:8000 on boot. A Start Menu shortcut opens the web UI.",
       "notes": [
+        "The installer is not code-signed: on first run Windows SmartScreen says *Windows protected your PC* — click **More info → Run anyway**.",
         "To update, download the newer installer and re-run it — your data, settings and printers are preserved."
+      ]
+    },
+    {
+      "id": "install-script",
+      "icon": "terminal",
+      "title": "Install script (Linux / macOS)",
+      "subtitle": "A native install as a system service, without Docker.",
+      "command": "curl -fsSL https://raw.githubusercontent.com/kainpl/bamdude/main/install/install.sh -o install.sh\nchmod +x install.sh\n./install.sh",
+      "notes": [
+        "Installs what is missing (Python 3.12+, ffmpeg, Node.js), creates the venv from `requirements.lock`, offers the STEP component, builds the web interface and sets BamDude up as a systemd service under its own `bamdude` user (a launchd agent on macOS, in `~/bamdude`, run without sudo).",
+        "Unattended: `curl -fsSL <url> | bash -s -- --yes`, plus the options you need — `--path`, `--port`, `--db sqlite|embedded|external`, `--with-step-preview` (`./install.sh --help` lists them all). Debian/Ubuntu, Fedora/RHEL, Arch, openSUSE, macOS.",
+        "To update: `sudo /opt/bamdude/install/update.sh`, or **Install Update** in Settings → General → Updates."
       ]
     },
     {
@@ -50,10 +64,11 @@
       "icon": "terminal",
       "title": "Manual install (Python venv)",
       "subtitle": "For developers or environments where Docker is not an option.",
-      "command": "git clone https://github.com/kainpl/bamdude.git\ncd bamdude\npython3 -m venv venv && source venv/bin/activate\npip install -r requirements.lock\nuvicorn backend.app.main:app --host 0.0.0.0 --port 8000 --loop asyncio --timeout-graceful-shutdown 15",
+      "command": "git clone https://github.com/kainpl/bamdude.git\ncd bamdude\npython3 -m venv venv && source venv/bin/activate\npip install -r requirements.lock\npython -m backend.app.services.render_runtime provision --runtime runtime\nuvicorn backend.app.main:app --host 0.0.0.0 --port 8000 --loop asyncio --timeout-graceful-shutdown 15",
       "notes": [
         "Python 3.12+ (only for this manual route — Docker and the Windows installer bundle their own).",
-        "For the frontend: `cd frontend && npm install && npm run dev` in a second terminal.",
+        "Needs git and ffmpeg too (e.g. `sudo apt install python3 python3-venv git ffmpeg`). The `provision` line downloads the pinned Node.js that renders part thumbnails.",
+        "The web interface is already built (`static/` ships in the repo) and uvicorn serves it on port 8000. Only for frontend development: Node.js 22.22+ and `cd frontend && npm ci && npm run dev`.",
         "STEP thumbnails need a separate CAD component that `pip install` does not bring: with the same venv, `python -m backend.app.step_runtime choose enabled --by cli`, then `install` and `status --check` — see [STEP previews](https://docs.bamdude.top/getting-started/installation/#step-previews). Docker and the Windows installer carry it already."
       ]
     },
@@ -62,9 +77,9 @@
       "icon": "database",
       "title": "Choose your database",
       "subtitle": "SQLite by default. One variable switches to PostgreSQL - bundled or your own.",
-      "body": "`DATABASE_URL` picks the storage: leave it empty for **SQLite** (the default, one file, fine for most farms), set it to `embedded` for the **PostgreSQL 18 that ships with BamDude** and that BamDude runs for you, or give a `postgresql+asyncpg://` URL for **your own server**. Switching from SQLite imports your existing database automatically on the next start.",
+      "body": "`DATABASE_URL` picks the storage: leave it empty for **SQLite** (the default, one file, fine for most farms), set it to `embedded` for the **PostgreSQL 18 that ships with BamDude** and that BamDude runs for you (native and Windows installs; in Docker use the PostgreSQL container from `docker-compose.postgres.yml` or your own server), or give a `postgresql+asyncpg://` URL for **your own server**. Switching from SQLite imports your existing database automatically on the next start.",
       "notes": [
-        "Every installer asks: `install.sh` has `--db sqlite|embedded|external`, the Windows setup has a **Database** page, and `docker-install.sh` offers the same choice.",
+        "Every installer asks: `install.sh` has `--db sqlite|embedded|external`, the Windows setup has a **Database** page, and `docker-install.sh` offers SQLite, PostgreSQL in its own container (`docker-compose.postgres.yml`) or your own server.",
         "The bundled server listens on `127.0.0.1` only and keeps its own generated password; pin `EMBEDDED_PG_PORT=6432` if you want to reach it with psql or DBeaver.",
         "For full diagnostics on your own PostgreSQL, enable pg_stat_statements. Updating the BamDude image does not configure that server; follow the PostgreSQL documentation."
       ]
@@ -76,7 +91,7 @@
       "subtitle": "Open the web UI and create the initial admin.",
       "body": "Browse to **http://localhost:8000** (or the host IP). The setup gate refuses every API call except `/auth/setup` until the first admin exists - pick a username, set a password (≥8 chars, upper + lower + digit), and you're in. After that the login form takes over and the gate disengages forever.",
       "notes": [
-        "Forgot the admin password? `python -m backend.app.cli reset_admin` clears the setup flags so the next boot re-enters this flow.",
+        "Forgot a password? `python -m backend.app.cli reset_password --username <name>` (add `--generate` for a random one, `--clear-2fa` if the second factor is lost too). `reset_admin` re-opens setup only when no admin account is left.",
         "Behind a reverse proxy? Set `TRUSTED_PROXY_IPS` so rate-limit and refresh-cookie code can read `X-Forwarded-Proto` correctly."
       ]
     },
@@ -85,14 +100,14 @@
       "icon": "printer",
       "title": "Add your first printer",
       "subtitle": "Auto-discovery via SSDP or paste the IP.",
-      "body": "Settings → Printers → Add Printer. SSDP picks up Bambu printers on the same subnet automatically; otherwise paste the IP. Then enter the **access code** (printer screen → Settings → Information). Hit Save - BamDude opens the MQTT/FTPS connection and the dashboard starts streaming live status."
+      "body": "Printers → Add Printer. SSDP picks up Bambu printers on the same subnet automatically; otherwise paste the IP. Then enter the **access code** (printer screen → Settings → Information). Hit Save - BamDude opens the MQTT/FTPS connection and the dashboard starts streaming live status."
     },
     {
       "id": "telegram",
       "icon": "send",
       "title": "Optional: Telegram bot",
       "subtitle": "Control the farm from chat.",
-      "body": "Create a bot via [@BotFather](https://t.me/BotFather) and copy the token. Settings → Notifications → New Telegram provider → paste the token. Enable Registration Mode, send `/start` to your bot. Settings → Telegram Chats → assign your chat a role (Operator works for most). The reply keyboard and inline menus are now wired up."
+      "body": "Create a bot via [@BotFather](https://t.me/BotFather) and copy the token. Settings → Notifications → New Telegram provider → paste the token. Enable Registration Mode, send `/start` to your bot. On the same provider card (Settings → Notifications) open Telegram Chats and assign your chat a role (Operator works for most). The reply keyboard and inline menus are now wired up."
     }
   ],
   "next": {
