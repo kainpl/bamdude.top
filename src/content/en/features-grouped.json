@@ -339,6 +339,14 @@
       "description": "Upload, organize, and print directly - no slicer round-trip required.",
       "items": [
         {
+          "title": "Inspect cooling, temperature and flow before printing",
+          "body": "Colour G-code by commanded speed, nozzle/bed targets, individual Bambu fan channels or calculated volumetric flow. Inspect detailed line types and selected layers; missing values are grey, not invented zeros. The preview describes the file, not measured printer behaviour."
+        },
+        {
+          "title": "Common process choices across a project batch",
+          "body": "Apply selected layer, strength, brim and support settings across printer-specific profiles. Unchecked fields retain their own profile values; saved presets stay unchanged and projects retain the choices for slicing and re-layout."
+        },
+        {
           "title": "The same file is never stored twice",
           "body": "Every way a file can arrive is checked by content hash first - uploads, drops, the API, product imports, your slicer, and linked NAS folders."
         },
