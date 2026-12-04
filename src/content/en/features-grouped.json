@@ -952,7 +952,7 @@
         },
         {
           "title": "In-app updater with stable + beta channels",
-          "body": "Settings → General → Updates → Install Update does the full sequence without leaving the UI: fetch the release tag and reset to it, `pip install -r requirements.lock`, the pinned Node.js for part thumbnails, the STEP component when enabled, and the frontend build. Optional Include beta updates toggle surfaces `vX.Y.ZbN` releases too — beta detection is dual-signal (version-name convention OR GitHub prerelease flag). Docker and Windows installs aren't updated in place: Docker gets both image-pull and source-build commands with the resolved tag pre-filled — including a beta-specific hint that `:latest` doesn't track betas, so an explicit tag such as `image: kainpl/bamdude:X.Y.ZbN` is required — and Windows a link to the new installer."
+          "body": "Settings → General → Updates → Install Update does the full sequence without leaving the UI: fetch the release tag and reset to it, `pip install -r requirements.lock`, the pinned Node.js for part thumbnails, the STEP component when enabled, and the frontend and AI client package builds (`npm ci`). Optional Include beta updates toggle surfaces `vX.Y.ZbN` releases too — beta detection is dual-signal (version-name convention OR GitHub prerelease flag). Docker and Windows installs aren't updated in place: Docker gets both image-pull and source-build commands with the resolved tag pre-filled — including a beta-specific hint that `:latest` doesn't track betas, so an explicit tag such as `image: ghcr.io/kainpl/bamdude:X.Y.ZbN` is required — and Windows a link to the new installer."
         },
         {
           "title": "Printer-scoped API keys and private media",

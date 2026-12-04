@@ -952,7 +952,7 @@
         },
         {
           "title": "In-app апдейтер зі stable + beta каналами",
-          "body": "Settings → General → Updates → Install Update робить повну послідовність, не виходячи з UI: fetch релізного тегу й reset на нього, `pip install -r requirements.lock`, закріплений Node.js для мініатюр деталей, компонент STEP, якщо ввімкнений, і збірку фронтенду. Опційний Include beta updates toggle показує `vX.Y.ZbN` релізи теж — beta-детекція dual-signal (version-name convention АБО GitHub prerelease flag). Docker і Windows на місці не оновлюються: Docker отримує і image-pull, і source-build команди з resolved-тегом pre-filled — з beta-специфічним hint, що `:latest` бети не трекає, тож явний тег на кшталт `image: kainpl/bamdude:X.Y.ZbN` обов'язковий, — а Windows посилання на новий інсталятор."
+          "body": "Settings → General → Updates → Install Update робить повну послідовність, не виходячи з UI: fetch релізного тегу й reset на нього, `pip install -r requirements.lock`, закріплений Node.js для мініатюр деталей, компонент STEP, якщо ввімкнений, і збірку фронтенду та пакетів AI-клієнтів (`npm ci`). Опційний Include beta updates toggle показує `vX.Y.ZbN` релізи теж — beta-детекція dual-signal (version-name convention АБО GitHub prerelease flag). Docker і Windows на місці не оновлюються: Docker отримує і image-pull, і source-build команди з resolved-тегом pre-filled — з beta-специфічним hint, що `:latest` бети не трекає, тож явний тег на кшталт `image: ghcr.io/kainpl/bamdude:X.Y.ZbN` обов'язковий, — а Windows посилання на новий інсталятор."
         },
         {
           "title": "API-ключі за принтерами й приватні медіа",
