@@ -596,7 +596,7 @@
         },
         {
           "title": "Finished goods and free parts, in one stock section",
-          "body": "Stock is its own section under Projects. Finished-goods positions track each product configuration: on hand, reserved, available and minimum. Receive and stocktake units, assemble them from free parts, reserve them for orders, and issue them with numbered dispatch notes. Free parts have their own shelf with kit counts per configuration; a paged journal records movements in both ledgers."
+          "body": "Stock is its own section under Projects. Finished-goods positions track each product configuration: on hand, reserved, available and minimum. Receive and stocktake units, assemble them from free parts, reserve them for orders, and issue them with numbered dispatch notes. Write off or issue many positions and loose parts at once; every write-off is a printable act. Free parts have their own shelf with kit counts per configuration; a paged journal records movements in both ledgers."
         },
         {
           "title": "Defective parts count against the order",
