@@ -347,6 +347,10 @@
           "body": "Apply selected layer, strength, brim and support settings across printer-specific profiles. Unchecked fields retain their own profile values; saved presets stay unchanged and projects retain the choices for slicing and re-layout."
         },
         {
+          "title": "New versions of a file, with the queue moved in one step",
+          "body": "Upload a re-slice under the same name and BamDude asks whether it is a new version: the file keeps its place, links and history, you compare it plate by plate and part by part, and products follow. Jobs already queued keep the bytes they were queued with and are marked; one wizard previews and moves them to the new version, leaving anything that no longer fits for your decision. The previous version stays one click away."
+        },
+        {
           "title": "The same file is never stored twice",
           "body": "Every way a file can arrive is checked by content hash first - uploads, drops, the API, product imports, your slicer, and linked NAS folders."
         },
