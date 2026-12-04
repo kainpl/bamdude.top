@@ -238,9 +238,9 @@
     "install": {
       "eyebrow": "Install",
       "title": "Install BamDude",
-      "subtitle": "Four paths - Docker, Docker Compose, a native Windows installer, or manual Python - plus first login and bot setup.",
+      "subtitle": "Five paths - Docker, Docker Compose, a native Windows installer, the Linux / macOS install script, or manual Python - plus first login and bot setup.",
       "metaTitle": "Install - BamDude",
-      "metaDescription": "Install BamDude with Docker, Docker Compose or manual Python; first-login setup, add printer, optional Telegram bot."
+      "metaDescription": "Install BamDude with Docker, Docker Compose, the Windows installer, the Linux / macOS install script or manual Python; first-login setup, add printer, optional Telegram bot."
     },
     "faq": {
       "eyebrow": "FAQ",

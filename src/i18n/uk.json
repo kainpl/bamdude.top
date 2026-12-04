@@ -238,9 +238,9 @@
     "install": {
       "eyebrow": "Встановлення",
       "title": "Встанови BamDude",
-      "subtitle": "Чотири шляхи - Docker, Docker Compose, нативний Windows-інсталятор чи ручний Python - плюс перший вхід і налаштування бота.",
+      "subtitle": "Пʼять шляхів - Docker, Docker Compose, нативний Windows-інсталятор, скрипт встановлення для Linux / macOS чи ручний Python - плюс перший вхід і налаштування бота.",
       "metaTitle": "Встановлення - BamDude",
-      "metaDescription": "Встановлення BamDude через Docker, Docker Compose чи Python; перший вхід, додавання принтера, опційний Telegram-бот."
+      "metaDescription": "Встановлення BamDude через Docker, Docker Compose, Windows-інсталятор, скрипт для Linux / macOS чи Python; перший вхід, додавання принтера, опційний Telegram-бот."
     },
     "faq": {
       "eyebrow": "FAQ",

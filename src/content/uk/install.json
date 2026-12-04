@@ -8,7 +8,8 @@
     "items": [
       "Принтер Bambu Lab з увімкненим **Developer Mode** + **LAN-Only Mode** (Settings → Network).",
       "**IP-адреса** і **Access Code** принтера (Settings → Network і Settings → Information).",
-      "Linux-машина, Raspberry Pi, NAS чи будь-який Docker-хост у тій же мережі що і принтер.",
+      "Linux-машина, Raspberry Pi, NAS, ПК з Windows 10/11 або Mac (macOS 12+) у тій же мережі, що й принтер. Образ Docker лише 64-бітний (amd64 / arm64); 32-бітна Raspberry Pi OS — через скрипт встановлення.",
+      "SD-картка в принтері — без неї не працює передача файлів.",
       "Опційно: токен Telegram-бота від [@BotFather](https://t.me/BotFather) - якщо хочеш бота з першого дня."
     ]
   },
@@ -20,7 +21,7 @@
       "subtitle": "Найшвидший шлях. Один контейнер, SQLite за замовчанням, постійні томи.",
       "command": "docker run -d \\\n  --name bamdude \\\n  --network host \\\n  -e TZ=Europe/Kyiv \\\n  -v bamdude_data:/app/data \\\n  -v bamdude_logs:/app/logs \\\n  --restart unless-stopped \\\n  kainpl/bamdude:latest",
       "notes": [
-        "**`--network host`** робить SSDP-автопошук принтерів робочим; на macOS / Windows Docker Desktop заміни на `-p 8000:8000` і додавай принтери вручну за IP.",
+        "**`--network host`** робить SSDP-автопошук принтерів робочим; на macOS / Windows Docker Desktop заміни на `-p 8000:8000` і додавай принтери вручну за IP. Для віртуального принтера також опублікуй порти зі списку в `docker-compose.yml` і задай `VIRTUAL_PRINTER_ADVERTISE_ADDRESS` = IP хоста.",
         "Два томи: `bamdude_data` (SQLite + 3MF + прев'ю) і `bamdude_logs`. Зберігай їх - там вся історія твоїх друків."
       ]
     },
@@ -32,7 +33,7 @@
       "command": "git clone https://github.com/kainpl/bamdude.git\ncd bamdude\ndocker compose up -d --build",
       "notes": [
         "Використовує `docker-compose.yml` з репо. Поруч лежать два override: `docker-compose.postgres.yml` для PostgreSQL в окремому контейнері і `docker-compose.signal.yml` для signal-cli-rest-api, що живить сповіщення в Signal; MQTT чи Spoolman додаються сервісами-сусідами так само.",
-        "Наступні ребілди: `docker compose pull && docker compose up -d --build`."
+        "Оновлення: `git fetch origin --tags --prune --force && git checkout v<версія> && docker compose build --pull && docker compose up -d` (Settings → General → Updates показує ці команди з уже підставленим тегом)."
       ]
     },
     {
@@ -40,9 +41,22 @@
       "icon": "windows",
       "title": "Windows-інсталятор (.exe)",
       "subtitle": "Без Python і Node — один самодостатній інсталятор під Windows.",
-      "body": "Завантаж **[bamdude-windows-x64-setup.exe](https://github.com/kainpl/bamdude/releases/latest/download/bamdude-windows-x64-setup.exe)** і запусти. Він містить вбудований Python, готовий фронтенд і ffmpeg, ставиться в `C:\\Program Files\\BamDude`, тримає дані й логи в `C:\\ProgramData\\BamDude` і реєструє BamDude як Windows-сервіс, що на завантаженні віддає http://localhost:8000. Ярлик у Start Menu відкриває веб-UI.",
+      "body": "Завантаж **[bamdude-windows-x64-setup.exe](https://github.com/kainpl/bamdude/releases/latest/download/bamdude-windows-x64-setup.exe)** і запусти. Він містить вбудований Python 3.12, готовий фронтенд, ffmpeg, Node.js для мініатюр деталей, компонент прев'ю STEP і вбудований PostgreSQL, ставиться в `C:\\Program Files\\BamDude`, тримає дані й логи в `C:\\ProgramData\\BamDude` і реєструє BamDude як Windows-сервіс, що на завантаженні віддає http://localhost:8000. Ярлик у Start Menu відкриває веб-UI.",
       "notes": [
+        "Інсталятор не підписаний: при першому запуску SmartScreen покаже *Windows protected your PC* — натисни **More info → Run anyway**.",
         "Щоб оновитись — завантаж новіший інсталятор і запусти знову: дані, налаштування й принтери зберігаються."
+      ]
+    },
+    {
+      "id": "install-script",
+      "icon": "terminal",
+      "title": "Скрипт встановлення (Linux / macOS)",
+      "subtitle": "Нативне встановлення як системний сервіс, без Docker.",
+      "command": "curl -fsSL https://raw.githubusercontent.com/kainpl/bamdude/main/install/install.sh -o install.sh\nchmod +x install.sh\n./install.sh",
+      "notes": [
+        "Ставить те, чого бракує (Python 3.12+, ffmpeg, Node.js), створює venv із `requirements.lock`, пропонує компонент STEP, збирає веб-інтерфейс і налаштовує BamDude як сервіс systemd під власним користувачем `bamdude` (на macOS — агент launchd у `~/bamdude`, запуск без sudo).",
+        "Без питань: `curl -fsSL <url> | bash -s -- --yes` і потрібні параметри — `--path`, `--port`, `--db sqlite|embedded|external`, `--with-step-preview` (`./install.sh --help` показує всі). Debian/Ubuntu, Fedora/RHEL, Arch, openSUSE, macOS.",
+        "Оновлення: `sudo /opt/bamdude/install/update.sh` або **Install Update** у Settings → General → Updates."
       ]
     },
     {
@@ -50,11 +64,12 @@
       "icon": "terminal",
       "title": "Ручний запуск (Python venv)",
       "subtitle": "Для розробників або середовищ, де Docker недоступний.",
-      "command": "git clone https://github.com/kainpl/bamdude.git\ncd bamdude\npython3 -m venv venv && source venv/bin/activate\npip install -r requirements.lock\nuvicorn backend.app.main:app --host 0.0.0.0 --port 8000 --loop asyncio --timeout-graceful-shutdown 15",
+      "command": "git clone https://github.com/kainpl/bamdude.git\ncd bamdude\npython3 -m venv venv && source venv/bin/activate\npip install -r requirements.lock\npython -m backend.app.services.render_runtime provision --runtime runtime\nuvicorn backend.app.main:app --host 0.0.0.0 --port 8000 --loop asyncio --timeout-graceful-shutdown 15",
       "notes": [
         "Python 3.12+ (лише для цього ручного шляху — Docker і Windows-інсталятор везуть власний).",
-        "Для фронтенду: `cd frontend && npm install && npm run dev` в другому терміналі.",
-        "Мініатюри STEP потребують окремого CAD-компонента, якого `pip install` не ставить: з тим самим venv — `python -m backend.app.step_runtime choose enabled --by cli`, далі `install` і `status --check`; див. [Прев’ю STEP](https://docs.bamdude.top/getting-started/installation/#step-previews). Docker і Windows-інсталятор уже його мають."
+        "Потрібні ще git і ffmpeg (напр. `sudo apt install python3 python3-venv git ffmpeg`). Рядок `provision` завантажує закріплений Node.js, що рендерить мініатюри деталей.",
+        "Веб-інтерфейс уже зібраний (`static/` лежить у репо), uvicorn віддає його на порту 8000. Лише для розробки фронтенду: Node.js 22.22+ і `cd frontend && npm ci && npm run dev`.",
+        "Мініатюри STEP потребують окремого CAD-компонента, якого `pip install` не ставить: з тим самим venv — `python -m backend.app.step_runtime choose enabled --by cli`, далі `install` і `status --check`; див. [Прев’ю STEP](https://docs.bamdude.top/uk/getting-started/installation/#step-previews). Docker і Windows-інсталятор уже його мають."
       ]
     },
     {
@@ -62,9 +77,9 @@
       "icon": "database",
       "title": "Оберіть базу даних",
       "subtitle": "Типово SQLite. Одна змінна перемикає на PostgreSQL — вбудований або власний.",
-      "body": "`DATABASE_URL` обирає сховище: лишіть порожнім для **SQLite** (типово, один файл, цього вистачає більшості ферм), поставте `embedded` для **PostgreSQL 18, який їде разом із BamDude** і яким BamDude керує сам, або вкажіть URL `postgresql+asyncpg://` для **власного сервера**. Під час переходу зі SQLite наявна база імпортується автоматично на наступному старті.",
+      "body": "`DATABASE_URL` обирає сховище: лишіть порожнім для **SQLite** (типово, один файл, цього вистачає більшості ферм), поставте `embedded` для **PostgreSQL 18, який їде разом із BamDude** і яким BamDude керує сам (нативна установка і Windows; у Docker — контейнер PostgreSQL з `docker-compose.postgres.yml` або власний сервер), або вкажіть URL `postgresql+asyncpg://` для **власного сервера**. Під час переходу зі SQLite наявна база імпортується автоматично на наступному старті.",
       "notes": [
-        "Питають усі інсталятори: в `install.sh` є `--db sqlite|embedded|external`, у Windows-майстрі — сторінка **Database**, `docker-install.sh` пропонує той самий вибір.",
+        "Питають усі інсталятори: в `install.sh` є `--db sqlite|embedded|external`, у Windows-майстрі — сторінка **Database**, а `docker-install.sh` пропонує SQLite, PostgreSQL в окремому контейнері (`docker-compose.postgres.yml`) або власний сервер.",
         "Вбудований сервер слухає лише `127.0.0.1` і тримає власний згенерований пароль; запіньте `EMBEDDED_PG_PORT=6432`, щоб діставати до нього psql чи DBeaver.",
         "Для повної діагностики власного PostgreSQL увімкніть pg_stat_statements. Оновлення образу BamDude не налаштовує цей сервер; скористайтеся документацією PostgreSQL."
       ]
@@ -76,7 +91,7 @@
       "subtitle": "Відкрий веб-UI і створи першого адміна.",
       "body": "Перейди на **http://localhost:8000** (або IP хоста). Setup-гейт відмовляє в усіх API-викликах окрім `/auth/setup` поки не існує перший адмін - обери ім'я, пароль (≥8 символів, велика + мала + цифра), готово. Далі стандартна форма логіну, гейт зникає назавжди.",
       "notes": [
-        "Забув пароль адміна? `python -m backend.app.cli reset_admin` чистить setup-прапори і наступний старт повертає в setup-флоу.",
+        "Забув пароль? `python -m backend.app.cli reset_password --username <ім'я>` (`--generate` — згенерувати випадковий, `--clear-2fa` — якщо втрачено й другий фактор). `reset_admin` повертає в setup лише тоді, коли не лишилось жодного адміна.",
         "За reverse-proxy? Встанови `TRUSTED_PROXY_IPS` щоб rate-limit і refresh-cookie бачили `X-Forwarded-Proto` коректно."
       ]
     },
@@ -85,14 +100,14 @@
       "icon": "printer",
       "title": "Додай перший принтер",
       "subtitle": "Авто-пошук через SSDP або вручну за IP.",
-      "body": "Settings → Printers → Add Printer. SSDP підбере Bambu-принтери в тій самій підмережі автоматично; інакше встав IP. Потім введи **access code** (на екрані принтера → Settings → Information). Save - BamDude відкриє MQTT/FTPS-зʼєднання і дашборд почне стрімити live-статус."
+      "body": "Printers → Add Printer (сторінка «Принтери»). SSDP підбере Bambu-принтери в тій самій підмережі автоматично; інакше встав IP. Потім введи **access code** (на екрані принтера → Settings → Information). Save - BamDude відкриє MQTT/FTPS-зʼєднання і дашборд почне стрімити live-статус."
     },
     {
       "id": "telegram",
       "icon": "send",
       "title": "Опційно: Telegram-бот",
       "subtitle": "Керуй фермою з чату.",
-      "body": "Створи бота через [@BotFather](https://t.me/BotFather), скопіюй токен. Settings → Notifications → новий Telegram-провайдер → встав токен. Увімкни Registration Mode, надішли `/start` своєму боту. Settings → Telegram Chats → признач чату роль (Operator підходить для більшості). Reply-клавіатура й inline-меню вже працюють."
+      "body": "Створи бота через [@BotFather](https://t.me/BotFather), скопіюй токен. Settings → Notifications → новий Telegram-провайдер → встав токен. Увімкни Registration Mode, надішли `/start` своєму боту. На картці цього ж провайдера (Settings → Notifications) відкрий Telegram Chats і признач чату роль (Operator підходить для більшості). Reply-клавіатура й inline-меню вже працюють."
     }
   ],
   "next": {
@@ -100,19 +115,19 @@
     "links": [
       {
         "label": "Повний гайд оновлення і міграцій",
-        "href": "https://docs.bamdude.top/getting-started/upgrading/"
+        "href": "https://docs.bamdude.top/uk/getting-started/upgrading/"
       },
       {
         "label": "Reverse proxy + HTTPS",
-        "href": "https://docs.bamdude.top/getting-started/reverse-proxy/"
+        "href": "https://docs.bamdude.top/uk/getting-started/reverse-proxy/"
       },
       {
         "label": "Рецепти Docker Compose",
-        "href": "https://docs.bamdude.top/getting-started/docker/"
+        "href": "https://docs.bamdude.top/uk/getting-started/docker/"
       },
       {
         "label": "PostgreSQL: вбудований або власний",
-        "href": "https://docs.bamdude.top/features/postgresql/"
+        "href": "https://docs.bamdude.top/uk/features/postgresql/"
       }
     ]
   }

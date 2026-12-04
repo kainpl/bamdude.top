@@ -14,7 +14,7 @@
     },
     {
       "q": "Can I migrate from Bambuddy?",
-      "a": "Not any more. BamDude forked from Bambuddy 2.2.2 and the two have diverged too far for a one-time import; start with an empty data directory and re-add your printers and spools."
+      "a": "Not any more. BamDude forked from Bambuddy v0.2.2.2 and the two have diverged too far for a one-time import; start with an empty data directory and re-add your printers and spools."
     },
     {
       "q": "Cloud or local?",
@@ -22,7 +22,7 @@
     },
     {
       "q": "Does it support PostgreSQL?",
-      "a": "Yes, two ways. SQLite is the default; set DATABASE_URL=embedded and BamDude runs a PostgreSQL 18 it ships with itself, or point DATABASE_URL at your own server. Switching imports your existing database automatically."
+      "a": "Yes, two ways. SQLite is the default; on a native or Windows install set DATABASE_URL=embedded and BamDude runs a PostgreSQL 18 it ships with itself; in Docker use the PostgreSQL container from docker-compose.postgres.yml, or point DATABASE_URL at your own server. Switching imports your existing database automatically."
     },
     {
       "q": "Do I need Telegram or e-mail to see what happened?",
