@@ -915,8 +915,8 @@
           "body": "Full REST API with API keys, plus WebSocket for live status integrations. Open views recheck current access; revocation stops the affected session or credential's live delivery within five seconds while other viewers keep running. Explicit API keys cannot fall back to a browser session or URL token."
         },
         {
-          "title": "OrcaBamDude server API — in development",
-          "body": "Upload sliced files and submit to a printer queue or Auto-Queue with API keys; named operations prevent duplicate queue entries after a lost response. Printer camera access respects the key's scope and stops within five seconds after revocation. Client packaging and platform support are separate."
+          "title": "OrcaBamDude — OrcaSlicer plugin (beta)",
+          "body": "The farm's printers in OrcaSlicer's device list, with their state, temperatures, AMS and camera. Print and Send put a sliced plate into a printer's queue, the Auto-Queue or the library over the HTTP API with an API key — across a reverse proxy or from outside the LAN — and the plugin follows each send to the end. A send repeated after a lost response never queues a second copy; the key's rights and printer scope apply, and camera access stops within five seconds after revocation."
         },
         {
           "title": "BamDude AI — development preview",
