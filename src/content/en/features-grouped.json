@@ -471,6 +471,10 @@
           "body": "You pull a snapshot, see a print failing, and act in the same message. Pause, resume, stop and skip ride along with the photo, from the button and from /camera - no VPN, no browser. Stop asks first."
         },
         {
+          "title": "Plugs and sensors from the chat",
+          "body": "The printer card shows its power plug's state and draw. Plugs & sensors lists every plug of the printer with its live state, its Home Assistant scripts and its sensors, alarms marked. Turn a plug on or off, run a script, or wake an offline printer with Turn power on - turning off asks first and warns when the printer is printing."
+        },
+        {
           "title": "Send the bot a file",
           "body": "Throw a 3MF into the chat and it lands in the library with the same checks, thumbnails and duplicate detection as a web upload, then offers to print it or queue it right there."
         },
