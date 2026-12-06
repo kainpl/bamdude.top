@@ -347,6 +347,10 @@
           "body": "Apply selected layer, strength, brim and support settings across printer-specific profiles. Unchecked fields retain their own profile values; saved presets stay unchanged and projects retain the choices for slicing and re-layout."
         },
         {
+          "title": "New versions of a file, with the queue moved in one step",
+          "body": "Upload a re-slice under the same name and BamDude asks whether it is a new version: the file keeps its place, links and history, you compare it plate by plate and part by part, and products follow. Jobs already queued keep the bytes they were queued with and are marked; one wizard previews and moves them to the new version, leaving anything that no longer fits for your decision. The previous version stays one click away."
+        },
+        {
           "title": "The same file is never stored twice",
           "body": "Every way a file can arrive is checked by content hash first - uploads, drops, the API, product imports, your slicer, and linked NAS folders."
         },
@@ -367,8 +371,8 @@
           "body": "Thumbnail-render STL on upload so you see the part, not a filename."
         },
         {
-          "title": "STEP thumbnails",
-          "body": "STEP and STP models get a picture of their shape too, made in the background by the Open CASCADE kernel behind sliced files and STL previews. A model too large or only partly readable says why instead of showing half a part. The Docker image and the Windows installer carry the CAD component; on a native install it is your choice."
+          "title": "STEP thumbnails and 3D view",
+          "body": "STEP and STP models get a picture of their shape too, made in the background by the Open CASCADE kernel behind sliced files and STL previews, and open in the 3D viewer through the mesh that same job makes. A model too large or only partly readable says why instead of showing half a part. The Docker image and the Windows installer carry the CAD component; on a native install it is your choice."
         },
         {
           "title": "Assemble a project from models",
@@ -407,7 +411,7 @@
           "body": "Title, author, license, sliced-for printer, full compatibility list, materials, AMS requirement, and a deep-link back to the original — all written to a child meta table on import and used to drive the History grid."
         },
         {
-          "title": "Manyfold library as a model source",
+          "title": "Manyfold model library",
           "body": "Connect a self-hosted Manyfold library and browse it inside BamDude: search, previews, creator and licence. Import one file, a selection, a whole model or several models into the File Manager — 3MF, STL, STEP and OBJ, with files you already hold skipped. Works over plain http on your own network, object storage beside Manyfold included."
         },
         {
@@ -465,6 +469,10 @@
         {
           "title": "Controls under the camera snapshot",
           "body": "You pull a snapshot, see a print failing, and act in the same message. Pause, resume, stop and skip ride along with the photo, from the button and from /camera - no VPN, no browser. Stop asks first."
+        },
+        {
+          "title": "Plugs and sensors from the chat",
+          "body": "The printer card shows its power plug's state and draw. Plugs & sensors lists every plug of the printer with its live state, its Home Assistant scripts and its sensors, alarms marked. Turn a plug on or off, run a script, or wake an offline printer with Turn power on - turning off asks first and warns when the printer is printing."
         },
         {
           "title": "Send the bot a file",
@@ -596,7 +604,7 @@
         },
         {
           "title": "Finished goods and free parts, in one stock section",
-          "body": "Stock is its own section under Projects. Finished-goods positions track each product configuration: on hand, reserved, available and minimum. Receive and stocktake units, assemble them from free parts, reserve them for orders, and issue them with numbered dispatch notes. Free parts have their own shelf with kit counts per configuration; a paged journal records movements in both ledgers."
+          "body": "Stock is its own section under Projects. Finished-goods positions track each product configuration: on hand, reserved, available and minimum. Receive and stocktake units, assemble them from free parts, reserve them for orders, and issue them with numbered dispatch notes. Write off or issue many positions and loose parts at once; every write-off is a printable act. Free parts have their own shelf with kit counts per configuration; a paged journal records movements in both ledgers."
         },
         {
           "title": "Defective parts count against the order",
@@ -612,7 +620,7 @@
         },
         {
           "title": "A catalog of configurations",
-          "body": "Products have SKUs, versions, categories and variant groups. Each order line keeps its parts and quantities when the catalog changes. Use Add part to line… in an active order to preview the quantity and any change to reservations. Finished stock keeps separate balances for different kits of the same variant."
+          "body": "Products have SKUs, versions, categories and variant groups, and a combination of variants can carry its own SKU. Each order line keeps its parts and quantities when the catalog changes. Use Add part to line… in an active order to preview the quantity and any change to reservations. Finished stock keeps separate balances for different kits of the same variant."
         },
         {
           "title": "Five order views, one workflow",
@@ -911,8 +919,8 @@
           "body": "Full REST API with API keys, plus WebSocket for live status integrations. Open views recheck current access; revocation stops the affected session or credential's live delivery within five seconds while other viewers keep running. Explicit API keys cannot fall back to a browser session or URL token."
         },
         {
-          "title": "OrcaBamDude server API — in development",
-          "body": "Upload sliced files and submit to a printer queue or Auto-Queue with API keys; named operations prevent duplicate queue entries after a lost response. Printer camera access respects the key's scope and stops within five seconds after revocation. Client packaging and platform support are separate."
+          "title": "OrcaBamDude — OrcaSlicer plugin",
+          "body": "Installed from OrcaSlicer's Plugin Hub or from a file. The farm's printers in OrcaSlicer's device list, with their state, temperatures, AMS and camera. Print and Send put a sliced plate into a printer's queue, the Auto-Queue or the library over the HTTP API with an API key — across a reverse proxy or from outside the LAN — and the plugin follows each send to the end. A send repeated after a lost response never queues a second copy; the key's rights and printer scope apply, and camera access stops within five seconds after revocation."
         },
         {
           "title": "BamDude AI — development preview",
