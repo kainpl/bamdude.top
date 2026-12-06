@@ -920,7 +920,7 @@
         },
         {
           "title": "OrcaBamDude — OrcaSlicer plugin",
-          "body": "Installed from OrcaSlicer's Plugin Hub or from a file. The farm's printers in OrcaSlicer's device list, with their state, temperatures, AMS and camera. Print and Send put a sliced plate into a printer's queue, the Auto-Queue or the library over the HTTP API with an API key — across a reverse proxy or from outside the LAN — and the plugin follows each send to the end. A send repeated after a lost response never queues a second copy; the key's rights and printer scope apply, and camera access stops within five seconds after revocation."
+          "body": "Installed from OrcaSlicer's Plugin Hub or from a file. The farm's printers in OrcaSlicer's device list, with their state, temperatures, AMS and camera; the Device tab's buttons — light, temperatures, fans, axes, AMS, slots, K-profiles, print options — act through BamDude under the key's Control Printer right. Print and Send put a sliced plate into a printer's queue, the Auto-Queue or the library over the HTTP API with an API key — across a reverse proxy or from outside the LAN — and the plugin follows each send to the end. A send repeated after a lost response never queues a second copy; the key's rights and printer scope apply, and camera access stops within five seconds after revocation."
         },
         {
           "title": "BamDude AI — development preview",
