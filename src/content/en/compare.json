@@ -131,7 +131,7 @@
           { "label": "Multi-colour filament gradients", "values": ["yes:Painted / dual / silk", "no", "no"] },
           { "label": "Maintenance reminders", "values": ["yes:Hours + calendar", "no", "no"] },
           { "label": "Energy monitoring", "values": ["yes:Per-print kWh", "no", "no"] },
-          { "label": "In-app filament calibration wizard", "values": ["yes:Pressure Advance / Flow / speed & VFA towers — sliced against your presets, printed, result saved", "no:Bambu Studio / printer screen only", "no"] },
+          { "label": "In-app filament calibration wizard", "values": ["yes:Pressure Advance / Flow / speed & VFA towers – sliced against your presets, printed, result saved", "no:Bambu Studio / printer screen only", "no"] },
           { "label": "OrcaSlicer preset import", "values": ["yes", "no", "no"] }
         ]
       },
