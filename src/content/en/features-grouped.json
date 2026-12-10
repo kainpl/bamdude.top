@@ -804,7 +804,7 @@
         },
         {
           "title": "Downtime journal and spare parts",
-          "body": "Switch it on and every stop becomes a record – opened by an HMS error, a failed print, an AI pause, Maintenance Mode or a printer gone offline mid-print, closed when it prints again. Give it a cause, photos, the tasks done and the parts used from the farm's spare-parts catalog; set the cause straight from the Telegram alert."
+          "body": "Switch it on and every stop becomes a record – opened by an HMS error, a failed print, an AI pause, Maintenance Mode or a printer gone offline mid-print, closed when it prints again. Give it a cause, photos, the tasks done and the parts it took from the farm's spare-parts stock, at their cost; set the cause straight from the Telegram alert. The stock keeps receipts at their prices, write-offs and inventory as acts, and the hotends and nozzles on each printer with their hours."
         }
       ]
     },
