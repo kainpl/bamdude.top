@@ -895,6 +895,10 @@
           "body": "Limit a team to its printers – picked one by one or by whole locations, nested ones included. Its members see and control only those printers: queues, history, statistics, cameras and notifications follow, and so do their API keys, Telegram chats, kiosk links and Auto Queue jobs."
         },
         {
+          "title": "Groups limited to filaments",
+          "body": "Block some filaments for a group, or allow only some – by material or by slicer filament ID. A job asking for a filament its author may not use is refused with the filament named; a spool they may not use is passed over, and the job waits for one they may. API keys, Telegram chats and Auto Queue jobs follow the same rule; administrators print with everything."
+        },
+        {
           "title": "TOTP + Email OTP + Backup codes",
           "body": "Multi-factor auth with backup codes; per-user enrollment, admin-resettable."
         },
