@@ -792,7 +792,7 @@
         },
         {
           "title": "Counters with overdue alerts",
-          "body": "Hours-based + calendar-based reminders; UI badges and notifications."
+          "body": "Reminders after print hours, calendar days, a number of prints or grams of filament; UI badges and notifications."
         },
         {
           "title": "Mark done from bot",
