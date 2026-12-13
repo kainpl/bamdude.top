@@ -543,8 +543,8 @@
           "body": "The free iOS push app that needs no account – install it, paste the device key. Its Critical interruption level is delivered through Silent mode and through Focus, so the print that stopped in the night actually wakes somebody; Time Sensitive breaks through scheduled summaries without going that far. Public relay or your own bark-server."
         },
         {
-          "title": "Home Assistant push options",
-          "body": "A Data (JSON) field that goes straight into the service call, the same place an automation would put it – priority: high and ttl: 0 to arrive immediately rather than whenever the phone next wakes, channel to give printer alerts their own sound. Checked when you save it and again when it is sent."
+          "title": "Home Assistant push options and actions",
+          "body": "A Data (JSON) field that goes straight into the service call, the same place an automation would put it – priority: high and ttl: 0 to arrive immediately rather than whenever the phone next wakes, channel to give printer alerts their own sound. Checked when you save it and again when it is sent. In Action mode the channel calls any service with that object alone – flash a light when a print fails, run a script – with {printer} and {filename} filled in for each event."
         },
         {
           "title": "MarkdownV2 template editor",
@@ -952,7 +952,7 @@
         },
         {
           "title": "MQTT publishing",
-          "body": "Forward printer state to your home MQTT broker for Home Assistant / Node-RED."
+          "body": "Forward printer state to your home MQTT broker for Home Assistant / Node-RED. With Home Assistant discovery on, every printer and AMS unit appears there as a device – state, progress, temperatures, slots, events and automation triggers – with no YAML."
         },
         {
           "title": "WLED status lights",
