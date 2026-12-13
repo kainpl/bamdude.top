@@ -840,7 +840,7 @@
         },
         {
           "title": "Virtual printer modes",
-          "body": "File Manager (review queue), Print Queue (slicer → fixed printer), Auto-Queue (slicer → router chooses by complete filament and feed requirements), Proxy (TLS relay). A fixed-target queue VP can retain the slicer's physical AMS choices, with validation before start; automatic routing resolves sources for the selected printer. Without a target, choose the VP's main-nozzle diameter and flow; with a target, nozzle data comes from that printer. Final dispatch still checks physical compatibility."
+          "body": "File Manager (an inbox in the library), Print Queue (slicer → fixed printer), Auto-Queue (slicer → router chooses by complete filament and feed requirements), Proxy (TLS relay). A fixed-target queue VP can retain the slicer's physical AMS choices, with validation before start; automatic routing resolves sources for the selected printer. Without a target, choose the VP's main-nozzle diameter and flow; with a target, nozzle data comes from that printer. Final dispatch still checks physical compatibility."
         },
         {
           "title": "Slicer-as-remote in non-proxy modes",
@@ -859,8 +859,12 @@
           "body": "Surfaces the host's tailnet IPs + MagicDNS hostname for paste-into-slicer when you reach BamDude over Tailscale; copy-to-clipboard in one click."
         },
         {
-          "title": "VP archive name source toggle",
-          "body": "Choose whether VP-routed archives take their print_name from 3MF metadata or the upload filename – per-install setting."
+          "title": "Personal access codes for virtual printers",
+          "body": "Everyone types their own code into the slicer instead of the VP's, and what they send is theirs – their file and their jobs, held to their printer and filament access; the slicer's commands and camera follow their rights too. A Connect slicer page gives each person their code, the VPs they may send to and the certificate."
+        },
+        {
+          "title": "Slicer certificate in one script",
+          "body": "A script adds BamDude's CA to every Bambu Studio and OrcaSlicer on the computer, keeping a copy of each file it changes; on Windows it adds it again after every slicer update."
         },
         {
           "title": "AI failure detection: Obico or OctoEverywhere",
