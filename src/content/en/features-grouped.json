@@ -956,7 +956,7 @@
         },
         {
           "title": "MQTT publishing",
-          "body": "Forward printer state to your home MQTT broker for Home Assistant / Node-RED. With Home Assistant discovery on, every printer and AMS unit appears there as a device – state, progress, temperatures, slots, events and automation triggers – with no YAML."
+          "body": "Forward printer state to your home MQTT broker for Home Assistant / Node-RED. With Home Assistant discovery on, every printer and AMS unit appears there as a device – state, progress, temperatures, slots, events and automation triggers – with no YAML. A BIQU Panda Breath chamber heater on the same broker shows on its printer's card, where you switch it, pick its mode and set its target."
         },
         {
           "title": "WLED status lights",
