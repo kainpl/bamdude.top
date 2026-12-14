@@ -691,12 +691,24 @@
           "body": "Sheets are a separate thing from designs: a sheet states the page size, the grid, the margins and the gaps, and nothing about what goes in a cell. So you pick the paper, then pick the design – one label per page, an Avery layout, or a page geometry you measured yourself on A4, A5 or US Letter. Preview the page lays a design into every cell before anything reaches adhesive stock, a grid that runs off its paper is refused when you save it, and a design too big for the cells is offered greyed out with both measurements rather than quietly shrunk – a label shrunk to fit is a label whose barcode no longer scans."
         },
         {
-          "title": "Print to a label printer on your desk",
-          "body": "A server in a container cannot reach a USB printer on somebody's machine, so BamDude does not try: it renders the label, queues it, and the BamDude Bridge app on that desktop comes and takes it. Nothing is exposed and no port is opened. Designs declare which kind of printer they are drawn for – a colour block is offered on the ones going out as PDF, where they may be landing on an inkjet or a laser, and not on the ones going to a one-bit thermal head where it could never print. A printer whose loaded stock is smaller than the design says so before you press it."
+          "title": "Print to a label printer on your network or your desk",
+          "body": "A Brother QL on your network – a QL-810W, a QL-820NWB, or a USB QL behind something that serves it on port 9100 – BamDude reaches itself, like your 3D printers: it reads the printer's status before every label, so a wrong tape, an open cover or no tape stops that label with the reason instead of printing it wrong, and a label cut off half-way is never sent twice. A server in a container cannot reach a USB printer on somebody's machine, so for that one BamDude does not try: it renders the label, queues it, and the BamDude Bridge app on that desktop comes and takes it. Nothing is exposed and no port is opened. The new-spool form can print each spool's label the moment it is saved. Designs declare which kind of printer they are drawn for – a colour block is offered on the ones going out as PDF, where they may be landing on an inkjet or a laser, and not on the ones going to a one-bit thermal head where it could never print. A printer whose loaded stock is smaller than the design says so before you press it."
         },
         {
           "title": "Copy Spool",
-          "body": "Duplicate a spool in one click: pre-fills the form with everything except weight_used (reset to 0). Source row untouched; the new row gets its own id. Works in both local and Spoolman modes."
+          "body": "Duplicate a spool in one click – or set a quantity and make that many: pre-fills the form with everything except weight_used (reset to 0). Source row untouched; each new row gets its own id. And Add Spool starts from the last spool you added, with a Clear button when it should not. Works in both local and Spoolman modes."
+        },
+        {
+          "title": "Label the bag an order leaves in",
+          "body": "The same designer, paper and label printers make a label for an order: its name, code and customer, how many parts the bag holds and a note you type, and a QR code that opens the order. A design says whether it is for a spool or for an order, so the print dialog of each offers only its own."
+        },
+        {
+          "title": "Look a filament up by its barcode",
+          "body": "Connect your 3D Filament Profiles account and the spool form looks a filament up by barcode, id or link – brand, material, colour and weights filled in – and keeps the link: the stores' prices and a Reorder link stay on the spool. Each person connects their own account; built-in inventory and Spoolman mode alike."
+        },
+        {
+          "title": "Which spool got the RFID tag",
+          "body": "When a new Bambu Lab tag could belong to several untagged spools of the same filament and one of them has already been used, BamDude asks which one was loaded instead of guessing. A tag that went to the wrong spool moves to the right one from the slot's card; filament already charged stays where it was."
         },
         {
           "title": "Pre-load assignment (weigh-then-assign)",
