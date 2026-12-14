@@ -172,7 +172,7 @@
         },
         {
           "title": "Copy one printer's queue to others",
-          "body": "Same model, choose the items and destinations. Copies keep their plate, order, grouping, and feed and color rules. Shared answers use one dialog per group; a manual mapping needs review for the destination, and file-specific channel choices open the next file for review."
+          "body": "Same model, choose the items and destinations. Copies keep their plate, order, grouping, and feed and color rules. Shared answers use one dialog per group; a manual mapping needs review for the destination, and file-specific channel choices open the next file for review. Clone the print running now, an Auto Queue job or a selection to queue another copy."
         },
         {
           "title": "Load a queue from the library",
@@ -188,7 +188,7 @@
         },
         {
           "title": "The whole farm's queue on one page",
-          "body": "See the farm's work as one List, a section per printer or a Timeline of the server's forecast, the AutoQueue always last. A print waiting for its plate is answered on its row. Failed, cancelled and skipped jobs stay under their queue until someone retries, returns or removes them. Tiles count what is printing, waiting, stopped and needs a person. Search printers or jobs by name. A farm of a hundred printers draws only what is on screen."
+          "body": "See the farm's work as one List, a section per printer or a Timeline of the server's forecast, the AutoQueue always last. A print waiting for its plate is answered on its row. Failed, cancelled and skipped jobs stay under their queue until someone retries, returns or removes them. Tiles count what is printing, waiting, stopped and needs a person. Search printers or jobs by name. A farm of a hundred printers draws only what is on screen. The To do view lists what the waiting queues need from a person – a plate to clear, filament to load, a plate changer to refill – and a button in the navigation counts it. A label of your own, such as an order number, follows a job to its print and finds it in search. The Timeline zooms from 2 hours to 3 days."
         },
         {
           "title": "Group, drag-reorder & sort by ETA",
@@ -199,8 +199,12 @@
           "body": "Tick Run next in the Schedule dialog to place an ASAP job before a selected printer's pending work. A physical print is never interrupted; selected plates stay together, and Auto-Queue keeps its own routing order."
         },
         {
+          "title": "Loaded filament first",
+          "body": "A printer's queue prints the jobs it can while the job at its head waits for filament – a material or colour the printer does not hold, or a spool too short by its inventory weight. The waiting job keeps its place and gets priority after 48 hours by default; Print anyway starts it past a stale spool weight. An idle printer can also read the spools loaded during a print before the next job is matched to them. Both are off by default."
+        },
+        {
           "title": "Auto-queue routing",
-          "body": "The router checks the exact model and every used filament channel against each printer's AMS, external feeds, and nozzles. Choose automatic, AMS-only, or external-only feeds; require exact colors globally or per channel. The form separates AMS-connected, no-AMS, and unknown configurations, with compatible and ready counts. Multicolor stays supported; copy count never relaxes the rules. Ready printers take priority, with SJF and starvation protection for scheduling."
+          "body": "The router checks the exact model and every used filament channel against each printer's AMS, external feeds, and nozzles. Choose automatic, AMS-only, or external-only feeds; require exact colors globally or per channel. The form separates AMS-connected, no-AMS, and unknown configurations, with compatible and ready counts. Multicolor stays supported; copy count never relaxes the rules. Ready printers take priority, with SJF and starvation protection for scheduling. Pick a channel's filament from what is loaded now or, with a farm setting, from the inventory's stock, which says when a required colour has none left. For a required colour, a shade no eye can tell apart counts as the same."
         },
         {
           "title": "Route to compatible printer models",
@@ -240,7 +244,7 @@
         },
         {
           "title": "Swap mode (A1 plate-swappers)",
-          "body": "Built-in support for Kit / STL / JobOx swappers with macro-driven plate changes."
+          "body": "Built-in support for Kit / STL / JobOx swappers with macro-driven plate changes. Count the plates in a plate changer: every plate change takes one, and an empty changer holds the queue until you mark it refilled."
         },
         {
           "title": "G-code macros with ACK",
@@ -260,7 +264,7 @@
         },
         {
           "title": "Preheat & heat-soak",
-          "body": "Hold the bed – and, on chamber-equipped printers, the chamber – at temperature before an engineering-filament job starts: the soak ABS / ASA / PA / PC need that Bambu firmware won't wait for. The chamber target derives per print from the loaded AMS filament types (editable map), and three hardware tiers are handled automatically – active M141 heater (H2 series / X2D / X1E), sensor-only radiant wait (X1C / P2S), or a soak timer (P1S / A1). Off by default, with a per-print override in the Print dialog."
+          "body": "Hold the bed – and, on chamber-equipped printers, the chamber – at temperature before an engineering-filament job starts: the soak ABS / ASA / PA / PC need that Bambu firmware won't wait for. The chamber target derives per print from the loaded AMS filament types (editable map), and three hardware tiers are handled automatically – active M141 heater (H2 series / X2D / X1E), sensor-only radiant wait (X1C / P2S), or a soak timer (P1S / A1). Off by default, with a per-print override in the Print dialog. The soak shows on the printer card, the queue row and the Cam Wall, and Start now ends it early."
         }
       ]
     },
