@@ -144,7 +144,7 @@
         },
         {
           "title": "Scheduled AMS drying",
-          "body": "Start now, after a delay, at a time, when the printer is free, or on selected weekdays with an optional latest-start window. Requires an AMS and printer that support remote drying; P1 printers remain screen-only."
+          "body": "Start now, after a delay, at a time, when the printer is free, or on selected weekdays with an optional latest-start window. The drying window shows every spool in the dryer and fills in Bambu Studio's own drying settings for them. Requires an AMS and printer that support remote drying; P1 printers remain screen-only."
         },
         {
           "title": "Choose H2C rack nozzles",
