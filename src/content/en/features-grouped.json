@@ -711,6 +711,10 @@
           "body": "Connect your 3D Filament Profiles account and the spool form looks a filament up by barcode, id or link – brand, material, colour and weights filled in – and keeps the link: the stores' prices and a Reorder link stay on the spool. Each person connects their own account; built-in inventory and Spoolman mode alike."
         },
         {
+          "title": "What a filament costs in Ukrainian shops",
+          "body": "Connect Kotushkin once for the whole farm and the Inventory page gets a Prices button: search a filament and see each Ukrainian shop's price, price per kilogram, stock and a link to buy. Prices for 5 filament kinds a week; BamDude keeps count and never asks for a sixth."
+        },
+        {
           "title": "Which spool got the RFID tag",
           "body": "When a new Bambu Lab tag could belong to several untagged spools of the same filament and one of them has already been used, BamDude asks which one was loaded instead of guessing. A tag that went to the wrong spool moves to the right one from the slot's card; filament already charged stays where it was."
         },
