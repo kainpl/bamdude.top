@@ -864,7 +864,7 @@
         },
         {
           "title": "The slicer's button decides",
-          "body": "In Queue mode a virtual printer tells Print from Send: Print queues the job – on its printer or through the AutoQueue, with the options of the slicer's print dialog – and Send only puts the file in the library for later. One virtual printer serves both, with no mode to switch, and a file is queued only by its own print command."
+          "body": "In Queue mode a virtual printer can tell Print from Send. With “Send” saves to the library only on, Print queues the job – on its printer or through the AutoQueue, with the options of the slicer's print dialog – and Send only puts the file in the library for later. One virtual printer serves both, with no mode to switch, and a file is queued only by its own print command."
         },
         {
           "title": "Slicer-as-remote in non-proxy modes",
