@@ -863,6 +863,10 @@
           "body": "File Manager (an inbox in the library), Print Queue (slicer → fixed printer), Auto-Queue (slicer → router chooses by complete filament and feed requirements), Proxy (TLS relay). A fixed-target queue VP can retain the slicer's physical AMS choices, with validation before start; automatic routing resolves sources for the selected printer. Without a target, choose the VP's main-nozzle diameter and flow; with a target, nozzle data comes from that printer. Final dispatch still checks physical compatibility."
         },
         {
+          "title": "The slicer's button decides",
+          "body": "In Queue mode a virtual printer tells Print from Send: Print queues the job – on its printer or through the AutoQueue, with the options of the slicer's print dialog – and Send only puts the file in the library for later. One virtual printer serves both, with no mode to switch, and a file is queued only by its own print command."
+        },
+        {
           "title": "Slicer-as-remote in non-proxy modes",
           "body": "When the VP has a target printer, the slicer sees real AMS / FTS / nozzle / k-profile state and streams the live camera through the VP – full slicer-as-remote without giving up BamDude's queue / archive / dispatch."
         },
