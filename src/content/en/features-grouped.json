@@ -332,7 +332,7 @@
         },
         {
           "title": "CSV / XLSX export",
-          "body": "Filter-aware bulk export of archives + stats for billing, QA logs, or BI pipelines. UTF-8 BOM CSV, multi-sheet XLSX."
+          "body": "The archive exports exactly what its list shows - every filter and any date period, weeks and months in your time zone - and the spool inventory the same way; stats export a 90-day summary. CSV with your encoding, delimiter and decimal mark, or Excel. For billing, QA logs or BI pipelines."
         },
         {
           "title": "Correct an archived print’s filament weight",
