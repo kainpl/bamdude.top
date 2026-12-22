@@ -240,7 +240,7 @@
         },
         {
           "title": "Staggered start",
-          "body": "Limit concurrent heating across the farm - per electrical phase or room when you split the cap by printer tags or locations, with a cap of its own for any group that needs one; a bed-temp watchdog prevents brownouts."
+          "body": "Limit concurrent heating across the farm - per electrical phase or room when you split the cap by printer tags or locations, with a cap of its own for any group that needs one. Give each printer model a load, in parts or watts, and a big bed counts for more than a small one; whoever waits longest starts first. A bed-temp watchdog prevents brownouts."
         },
         {
           "title": "Reprint with filament mapping",
