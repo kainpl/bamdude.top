@@ -427,8 +427,8 @@
           "body": "Connect a self-hosted Manyfold library and browse it inside BamDude: search, previews, creator and licence. Import one file, a selection, a whole model or several models into the File Manager – 3MF, STL, STEP and OBJ, with files you already hold skipped. Works over plain http on your own network, object storage beside Manyfold included."
         },
         {
-          "title": "DrukArmy print requests",
-          "body": "Connect your own DrukArmy account with a code and see what Ukraine's volunteer 3D-printing community needs printed: its sections, search and filters, pictures, material, colour, nozzle, deadline and how much is still free, with full print parameters and instructions for each request. Pick one and take it on DrukArmy's site."
+          "title": "PrintArmy print requests",
+          "body": "Connect your own PrintArmy account with a code and see what Ukraine's volunteer 3D-printing community needs printed: its sections, search and filters, pictures, material, colour, nozzle, deadline and how much is still free, with full print parameters and instructions for each request. Pick one and take it on PrintArmy's site."
         },
         {
           "title": "Server-side slicing",
