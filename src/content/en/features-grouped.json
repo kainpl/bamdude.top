@@ -267,6 +267,10 @@
           "body": "Save a slice setup once – printer + process + per-slot filament presets + bed type, and each filament's side on an H2D or X2D – then load it back into the Slice dialog with a single pick instead of choosing them again – or into filament calibration and Assemble project, which take the fields they have. A preset that has since been deleted is never applied silently: the affected field keeps its value and is named in a warning, so you never slice with something you did not choose. Printing a batch is the auto-queue's job, not the pipeline's."
         },
         {
+          "title": "Turn, move and copy before slicing",
+          "body": "Fix a model's position without opening a desktop slicer: turn or move single objects of a 3MF or an STL in 3D, by the handles or by numbers, and BamDude checks that they fit the picked printer's bed. Let the slicer arrange or orient them instead and the view shows its own result before you slice. Fill the bed with copies of a plate, or slice a whole project into one file per plate."
+        },
+        {
           "title": "Preheat & heat-soak",
           "body": "Hold the bed – and, on chamber-equipped printers, the chamber – at temperature before an engineering-filament job starts: the soak ABS / ASA / PA / PC need that Bambu firmware won't wait for. The chamber target derives per print from the loaded AMS filament types (editable map), and three hardware tiers are handled automatically – active M141 heater (H2 series / X2D / X1E), sensor-only radiant wait (X1C / P2S), or a soak timer (P1S / A1). Off by default, with a per-print override in the Print dialog. The soak shows on the printer card, the queue row and the Cam Wall, and Start now ends it early."
         }
