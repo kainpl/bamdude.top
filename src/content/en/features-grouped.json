@@ -411,6 +411,10 @@
           "body": "Paste any MakerWorld model URL, pick a plate, BamDude downloads the 3MF straight into your library – provenance badge keeps the link back to the original."
         },
         {
+          "title": "Share a model link from your phone",
+          "body": "Share a MakerWorld page to BamDude from the phone's share sheet and it opens with the model resolved, ready to import. Nothing is imported until you press the button."
+        },
+        {
           "title": "MakerWorld History tab + per-variant dedupe",
           "body": "Server-paginated 4-column grid of every MakerWorld import with locally-cached cover images, search across filename/title/author, sort by date/title/author, and a per-variant 'already imported' badge with a one-click View-in-Library deep-link on the resolve preview – never pay a duplicate download."
         },
