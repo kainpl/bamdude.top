@@ -436,7 +436,7 @@
         },
         {
           "title": "PrintArmy print requests",
-          "body": "Connect your own PrintArmy account with a code and see what Ukraine's volunteer 3D-printing community needs printed: its sections, search and filters, pictures, material, colour, nozzle, deadline and how much is still free, with full print parameters and instructions for each request. Pick one and take it on PrintArmy's site."
+          "body": "Connect your own PrintArmy account with a code and see what Ukraine's volunteer 3D-printing community needs printed: its sections, search and filters, pictures, material, colour, nozzle, deadline and how much is still free, with full print parameters and instructions for each request. BamDude also finds the requests the filament left in your inventory is enough for. Pick one and take it on PrintArmy's site."
         },
         {
           "title": "Server-side slicing",
