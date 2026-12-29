@@ -59,7 +59,7 @@
           { "label": "Works with Bambu Studio / Orca", "values": ["yes", "yes", "partial:Via plugins"] },
           { "label": "Multi-printer dashboard", "values": ["yes:Resizable cards", "partial:Basic list", "no:One instance per printer"] },
           { "label": "MakerWorld URL import", "values": ["yes:Plate-keyed dedup", "no", "no"] },
-          { "label": "Server-side slicing", "values": ["yes:OrcaSlicer / BambuStudio sidecar", "no", "partial:Via plugins"] },
+          { "label": "Server-side slicing", "values": ["yes:OrcaSlicer / Bambu Studio, installed or in Docker", "no", "partial:Via plugins"] },
           { "label": "Tailscale (private tailnet)", "values": ["yes:Opt-in per VP, auto LE certs", "no", "no"] },
           { "label": "LAN firmware updates", "values": ["yes:SD-card, no cloud needed", "yes:Cloud only", "no"] }
         ]

@@ -309,7 +309,7 @@
         "Облік котушок, що базується на реальних подіях друку",
         "Керування з Telegram, мобільного, веб-інтерфейсу - однаково повноцінно",
         "Гнучкі сповіщення з per-chat або per-channel налаштуваннями",
-        "Повноцінні API + інтеграції - Spoolman, Home Assistant, OrcaSlicer / BambuStudio як sidecar, Prometheus, Webhook"
+        "Повноцінні API + інтеграції - Spoolman, Home Assistant, нарізка в OrcaSlicer / Bambu Studio, Prometheus, Webhook"
       ]
     },
     "fallback": {

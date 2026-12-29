@@ -59,7 +59,7 @@
           { "label": "Працює з Bambu Studio / Orca", "values": ["yes", "yes", "partial:Через плагіни"] },
           { "label": "Дашборд багатьох принтерів", "values": ["yes:Картки змінного розміру", "partial:Простий список", "no:Один інстанс на принтер"] },
           { "label": "Імпорт з MakerWorld за URL", "values": ["yes:Дедуп за плитою", "no", "no"] },
-          { "label": "Серверний слайсинг", "values": ["yes:OrcaSlicer / BambuStudio sidecar", "no", "partial:Через плагіни"] },
+          { "label": "Серверний слайсинг", "values": ["yes:OrcaSlicer / Bambu Studio, встановлені чи в Docker", "no", "partial:Через плагіни"] },
           { "label": "Tailscale (приватний tailnet)", "values": ["yes:Опційно на VP, авто-серти LE", "no", "no"] },
           { "label": "Оновлення прошивки по LAN", "values": ["yes:SD-картка, без хмари", "yes:Тільки через хмару", "no"] }
         ]

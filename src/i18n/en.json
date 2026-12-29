@@ -309,7 +309,7 @@
         "Spool accounting tied to actual print events",
         "Equally capable control from Telegram, mobile, and the web UI",
         "Flexible notifications with per-chat or per-channel preferences",
-        "A full API plus integrations - Spoolman, Home Assistant, OrcaSlicer / BambuStudio as sidecars, Prometheus, webhooks"
+        "A full API plus integrations - Spoolman, Home Assistant, slicing with OrcaSlicer / Bambu Studio, Prometheus, webhooks"
       ]
     },
     "fallback": {
