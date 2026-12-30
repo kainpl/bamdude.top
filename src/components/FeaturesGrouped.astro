@@ -50,6 +50,9 @@ const iconMap: Record<string, typeof Activity> = {
                   <div>
                     <h3 class="font-bold tracking-tight leading-snug">{item.title}</h3>
                     <p class="mt-1.5 text-sm text-bambu-text-secondary leading-relaxed">{item.body}</p>
+                    {'link' in item && item.link && (
+                      <a href={item.link.href} class="mt-2 inline-block text-sm font-semibold text-bambu-green hover:underline" target="_blank" rel="noopener">{item.link.label}</a>
+                    )}
                   </div>
                 </div>
               </div>
