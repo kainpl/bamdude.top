@@ -27,6 +27,7 @@ const year = new Date().getFullYear();
         <li><a href={localePath(locale, 'install')} class="hover:text-bambu-green">{i.nav.install}</a></li>
         <li><a href={localePath(locale, 'faq')} class="hover:text-bambu-green">{i.nav.faq}</a></li>
         <li><a href={docs} class="hover:text-bambu-green" target="_blank" rel="noopener">{i.nav.docs}</a></li>
+        <li><a href={`https://platenest.bamdude.top/${locale === 'uk' ? 'uk/' : ''}`} class="hover:text-bambu-green" target="_blank" rel="noopener">{i.footer.platenest}</a></li>
         <li><a href={`${repo}/blob/main/CHANGELOG.md`} class="hover:text-bambu-green" target="_blank" rel="noopener">Changelog</a></li>
         <li><a href="https://github.com/kainpl/bamdude.top/tree/main/public/brand" class="hover:text-bambu-green" target="_blank" rel="noopener">{i.footer.brand}</a></li>
       </ul>
