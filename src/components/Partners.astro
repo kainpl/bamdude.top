@@ -37,6 +37,13 @@ const partners = [
     site: 'https://addithub.com/',
     join: null,
   },
+  {
+    name: i.partners.kotushkinName,
+    desc: i.partners.kotushkinDesc,
+    logo: '/images/partners/kotushkin.png',
+    site: 'https://kotushkin.com/',
+    join: null,
+  },
 ];
 ---
 <section id="partners" aria-label="Partners" class="scroll-mt-20 py-16">
@@ -45,7 +52,7 @@ const partners = [
       <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">{i.partners.title}</h2>
       <p class="mt-4 text-bambu-text-secondary leading-relaxed">{i.partners.subtitle}</p>
     </div>
-    <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div class="mt-10 grid gap-6 sm:grid-cols-2">
       {partners.map((p) => (
         <div class="rounded-2xl border border-bambu-border bg-bambu-bg-secondary p-6 flex flex-col">
           <div class="flex items-center gap-4">
